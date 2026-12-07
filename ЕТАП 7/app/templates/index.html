@@ -1,0 +1,1170 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SignalCheck — перевір повідомлення</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202744;
+      --muted: #707994;
+      --paper: #f4f6fb;
+      --card: #fff;
+      --line: #e4e8f1;
+      --red: #655cf6;
+      --red-dark: #4b43cf;
+      --rose: #f0efff;
+      --amber: #d99729;
+      --green: #16866b;
+      --green-bg: #e8f7f1;
+      --shadow: 0 16px 42px rgba(34, 43, 82, .075);
+      --surface-alt: #fafbfe;
+      --surface-soft: #f5f7ff;
+      --sample-hover: #f7f6ff;
+      --quote-bg: #f7f5f2;
+      --result-top: linear-gradient(110deg, #fff, #fbfbff);
+      --risk-high-bg: #fff0f2;
+      --risk-high-ink: #b64156;
+      --risk-medium-bg: #fff6e3;
+      --risk-medium-ink: #8c6114;
+      --error-bg: #fff0f2;
+      --error-ink: #9a3e48;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #edf0ff;
+      --muted: #a4adc7;
+      --paper: #111629;
+      --card: #1c2338;
+      --line: #343c56;
+      --rose: #29264b;
+      --green-bg: #173a32;
+      --shadow: 0 18px 48px rgba(0, 0, 0, .24);
+      --surface-alt: #171e32;
+      --surface-soft: #202943;
+      --sample-hover: #29294e;
+      --quote-bg: #171e32;
+      --result-top: linear-gradient(110deg, #1c2338, #202640);
+      --risk-high-bg: #3b2637;
+      --risk-high-ink: #ffb8c5;
+      --risk-medium-bg: #3b3220;
+      --risk-medium-ink: #f0ca77;
+      --error-bg: #3b2637;
+      --error-ink: #ffb8c5;
+    }
+    * { box-sizing: border-box; }
+    button:focus-visible, textarea:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 3px solid #817aff; outline-offset: 3px;
+    }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 92% 6%, rgba(111,101,255,.09), transparent 30rem),
+        radial-gradient(ellipse at 4% 58%, rgba(88,207,174,.07), transparent 24rem),
+        var(--paper);
+      color: var(--ink);
+      font: 16px/1.5 Inter, "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .page { max-width: 1220px; margin: 0 auto; padding: 0 30px 60px; }
+    .topbar {
+      height: 82px; display: flex; justify-content: space-between;
+      align-items: center; border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 21px; font-weight: 900; letter-spacing: -.8px; color: var(--ink); }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      border-radius: 13px; background: linear-gradient(145deg, #7770ff, #5149dc);
+      color: white; font-size: 21px; box-shadow: 0 7px 15px rgba(91,83,225,.24);
+    }
+    .brand-mark span { transform: translateY(-1px); }
+    .top-note {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px;
+      background: var(--card); color: var(--muted); font-size: 12px; font-weight: 750;
+    }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; }
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: 7px; min-height: 38px;
+      padding: 7px 11px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--card); color: var(--ink); font-size: 12px; font-weight: 800;
+      transition: background-color .18s, border-color .18s, transform .18s;
+    }
+    .theme-toggle:hover { border-color: #aaa5ff; background: var(--sample-hover); transform: translateY(-1px); }
+    .theme-icon { color: var(--red); font-size: 16px; line-height: 1; }
+    .top-note:before {
+      content: "✦"; width: 16px; height: 16px; display: grid; place-items: center;
+      border-radius: 50%; background: var(--green-bg); color: var(--green); font-size: 10px;
+    }
+    .hero {
+      display: grid; grid-template-columns: 1fr 300px; gap: 30px;
+      align-items: center; min-height: 286px; margin: 30px 0 24px; padding: 38px 48px;
+      overflow: hidden; position: relative; border-radius: 28px;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(157,150,255,.32), transparent 17rem),
+        linear-gradient(118deg, #20264d 0%, #302e68 58%, #454092 100%);
+      box-shadow: 0 20px 46px rgba(43,43,105,.17);
+    }
+    .kicker {
+      display: inline-flex; gap: 9px; align-items: center; color: #a7f2d8;
+      font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 900;
+    }
+    .kicker i { width: 7px; height: 7px; background: #67dfbb; border-radius: 50%; box-shadow: 0 0 0 4px rgba(103,223,187,.13); }
+    h1 { max-width: 700px; margin: 15px 0 14px; color: white; font-size: clamp(39px, 5.3vw, 66px); letter-spacing: -3.8px; line-height: .99; }
+    h1 em { color: #9af0d2; font-style: normal; }
+    .hero p { max-width: 590px; margin: 0; color: #d5d9ee; font-size: 16px; }
+    .hero-art {
+      width: 220px; height: 220px; justify-self: center; position: relative;
+      display: grid; place-items: center; border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,178,255,.24), rgba(185,180,255,.04) 68%);
+    }
+    .hero-art:before, .hero-art:after {
+      content: ""; position: absolute; border: 1px solid rgba(223,222,255,.2);
+      border-radius: 50%; inset: 18px;
+    }
+    .hero-art:after { inset: -10px; border-style: dashed; }
+    .shield {
+      width: 104px; height: 118px; color: #173d48;
+      background: linear-gradient(150deg, #a5f2d8, #54d3b1);
+      clip-path: polygon(50% 0, 94% 16%, 88% 66%, 50% 100%, 12% 66%, 6% 16%);
+      display: grid; place-items: center; padding-bottom: 8px; font-size: 45px; font-weight: 900;
+      filter: drop-shadow(0 12px 18px rgba(15,18,51,.34));
+    }
+    .main-grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(320px, .96fr); gap: 20px; align-items: stretch; }
+    .panel {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 22px; box-shadow: var(--shadow);
+    }
+    .form-panel { padding: 27px; }
+    .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+    .panel-head h2, .result-title h2 { margin: 0; color: var(--ink); font-size: 20px; letter-spacing: -.55px; }
+    .panel-head p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .panel-tools { display: flex; align-items: center; gap: 8px; }
+    .clear-button {
+      padding: 5px 8px; border: 0; border-radius: 8px;
+      background: transparent; color: var(--muted); font-size: 11px; font-weight: 750;
+    }
+    .clear-button:hover:not(:disabled) { background: var(--rose); color: var(--red-dark); }
+    .clear-button:disabled { opacity: .45; cursor: default; }
+    .count {
+      color: var(--muted); border: 1px solid var(--line); border-radius: 20px;
+      padding: 5px 9px; white-space: nowrap; font-size: 11px; font-weight: 800; background: var(--surface-alt);
+    }
+    textarea {
+      width: 100%; min-height: 238px; margin-top: 21px; padding: 16px;
+      border: 1px solid var(--line); border-radius: 15px; outline: 0;
+      resize: vertical; color: var(--ink); background: var(--surface-alt); line-height: 1.65;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    textarea:focus { border-color: #817aff; box-shadow: 0 0 0 4px rgba(101,92,246,.11); background: var(--card); }
+    textarea::placeholder { color: var(--muted); }
+    .field-error { margin: 7px 0 0; color: var(--error-ink); font-size: 12px; }
+    .field-error[hidden] { display: none; }
+    .field-invalid { border-color: var(--error-ink); }
+    .sample-label { margin: 16px 0 9px; color: var(--muted); font-size: 11px; font-weight: 850; text-transform: uppercase; letter-spacing: .8px; }
+    .samples { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sample-button {
+      border: 1px solid var(--line); border-radius: 18px; padding: 7px 11px;
+      background: var(--card); color: var(--ink); font-size: 12px; font-weight: 750;
+      transition: .18s ease;
+    }
+    .sample-button:hover { border-color: #aaa5ff; background: var(--sample-hover); color: var(--red-dark); transform: translateY(-1px); }
+    .actions { margin-top: 20px; display: flex; align-items: center; gap: 13px; }
+    .action-buttons { display: flex; gap: 9px; align-items: center; }
+    .analyze-button {
+      display: inline-flex; gap: 9px; align-items: center; justify-content: center;
+      border: 0; border-radius: 13px; padding: 13px 19px;
+      background: linear-gradient(135deg, #756dff, #554be0);
+      box-shadow: 0 9px 19px rgba(86,76,221,.22);
+      color: white; font-weight: 850; letter-spacing: .1px;
+      transition: transform .18s, box-shadow .18s, filter .18s;
+    }
+    .analyze-button:hover { filter: saturate(1.12); transform: translateY(-1px); box-shadow: 0 12px 23px rgba(86,76,221,.28); }
+    .analyze-button:disabled { opacity: .55; cursor: wait; transform: none; }
+    .cancel-button {
+      min-height: 45px; padding: 10px 14px; border: 1px solid var(--line);
+      border-radius: 12px; background: var(--card); color: var(--ink); font-weight: 800;
+    }
+    .cancel-button:hover:not(:disabled) { border-color: var(--error-ink); color: var(--error-ink); }
+    .cancel-button:disabled { opacity: .6; cursor: wait; }
+    .cancel-button[hidden] { display: none; }
+    .hint { color: var(--muted); font-size: 11px; }
+    .privacy-note {
+      display: flex; gap: 11px; align-items: flex-start; margin-top: 15px;
+      padding: 12px 13px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--surface-soft); color: var(--muted); font-size: 12px; line-height: 1.5;
+    }
+    .privacy-note-icon {
+      flex: 0 0 21px; width: 21px; height: 21px; display: grid; place-items: center;
+      border-radius: 7px; background: var(--rose); color: var(--red-dark); font-size: 12px; font-weight: 900;
+    }
+    .privacy-note strong { color: var(--ink); }
+    .result-panel { min-height: 420px; overflow: hidden; display: flex; flex-direction: column; }
+    .result-top { padding: 23px 24px; border-bottom: 1px solid var(--line); background: var(--result-top); }
+    .result-title { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #bdb8b1; }
+    .status-dot.busy { background: var(--amber); box-shadow: 0 0 0 5px #f2b84b26; animation: blink .7s infinite alternate; }
+    @keyframes blink { to { opacity: .4; } }
+    .result-content { padding: 24px; flex: 1; }
+    .empty-state { min-height: 300px; height: 100%; display: grid; place-items: center; text-align: center; color: var(--muted); }
+    .empty-icon { width: 62px; height: 62px; margin: 0 auto 13px; border-radius: 20px; background: var(--rose); display: grid; place-items: center; color: var(--red); font-size: 27px; }
+    .empty-state strong { display: block; color: var(--ink); font-size: 15px; }
+    .empty-state p { max-width: 255px; margin: 5px auto 0; font-size: 12px; }
+    .loading-state { min-height: 300px; height: 100%; display: grid; align-content: center; justify-items: center; gap: 13px; text-align: center; color: var(--muted); position: relative; }
+    .loading-orbit { width: 66px; height: 66px; display: grid; place-items: center; position: relative; border-radius: 50%; background: radial-gradient(circle, var(--card) 43%, transparent 44%); }
+    .loading-orbit:before { content: ""; position: absolute; inset: 4px; border: 2px solid var(--rose); border-top-color: var(--red); border-right-color: #817aff; border-radius: 50%; animation: orbit 1.15s linear infinite; }
+    .loading-orbit:after { content: ""; width: 8px; height: 8px; position: absolute; top: 7px; right: 10px; border-radius: 50%; background: var(--red); box-shadow: 0 0 14px rgba(101,92,246,.55); animation: pulse 1.2s ease-in-out infinite; }
+    .loading-glyph { position: relative; z-index: 1; color: var(--red-dark); font-size: 21px; font-weight: 900; }
+    .loading-meta { display: flex; align-items: center; gap: 8px; min-height: 22px; }
+    .loading-time { display: inline-flex; min-width: 54px; justify-content: center; padding: 3px 7px; border-radius: 999px; background: var(--surface-soft); color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+    .loading-steps { display: flex; align-items: center; gap: 6px; }
+    .loading-step { width: 7px; height: 7px; border-radius: 50%; background: var(--line); transition: background-color .25s, transform .25s, box-shadow .25s; }
+    .loading-step.done { background: #69c9aa; }
+    .loading-step.active { background: var(--red); transform: scale(1.25); box-shadow: 0 0 0 4px rgba(101,92,246,.10); }
+    .loading-state strong { color: var(--ink); font-size: 14px; }
+    .loading-state p { max-width: 270px; margin: -4px 0 0; font-size: 12px; }
+    .loading-state progress { width: min(250px, 85%); height: 8px; accent-color: var(--red); }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    @keyframes pulse { 50% { transform: scale(.72); opacity: .62; } }
+    @media (prefers-reduced-motion: reduce) {
+      .loading-orbit:before, .loading-orbit:after { animation: none; }
+      .status-dot.busy { animation: none; }
+      *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+    .risk-card { display: flex; align-items: center; gap: 14px; border-radius: 15px; padding: 15px; }
+    .risk-card.high { background: var(--risk-high-bg); color: var(--risk-high-ink); }
+    .risk-card.medium { background: var(--risk-medium-bg); color: var(--risk-medium-ink); }
+    .risk-card.low { background: var(--green-bg); color: var(--green); }
+    .risk-explanation {
+      margin-top: 12px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--surface-alt); color: var(--muted); font-size: 12px;
+    }
+    .risk-explanation summary {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 11px 13px; color: var(--ink); font-weight: 800; cursor: pointer;
+      list-style: none;
+    }
+    .risk-explanation summary::-webkit-details-marker { display: none; }
+    .risk-explanation summary::after { content: "+"; color: var(--red-dark); font-size: 16px; line-height: 1; }
+    .risk-explanation[open] summary::after { content: "−"; }
+    .risk-explanation summary:focus-visible { outline: 3px solid #817aff; outline-offset: 3px; border-radius: 10px; }
+    .risk-explanation-content { padding: 0 13px 12px; line-height: 1.55; }
+    .risk-explanation-content p { margin: 0 0 8px; }
+    .risk-explanation-content ul { margin: 0; padding-left: 18px; }
+    .risk-explanation-content li + li { margin-top: 5px; }
+    .recovery-guide { margin-top: 16px; }
+    .recovery-guide-section + .recovery-guide-section { margin-top: 12px; }
+    .recovery-guide-section h3 { margin: 0 0 5px; color: var(--ink); font-size: 12px; }
+    .recovery-guide-section ul { margin: 0; padding-left: 18px; }
+    .recovery-guide-section li + li { margin-top: 5px; }
+    .risk-score {
+      flex: 0 0 51px; width: 51px; height: 51px; display: grid; place-items: center;
+      border: 2px solid currentColor; border-radius: 50%; font-size: 16px; font-weight: 900;
+    }
+    .risk-card strong { display: block; font-size: 14px; }
+    .risk-card small { display: block; margin-top: 2px; opacity: .78; font-size: 11px; }
+    .section-label { margin: 23px 0 10px; font-size: 11px; color: var(--muted); font-weight: 900; text-transform: uppercase; letter-spacing: .9px; }
+    .indicator {
+      padding: 12px 13px; border: 1px solid var(--line); border-radius: 13px;
+      margin-top: 8px;       background: var(--card);
+    }
+    .indicator-head { display: flex; gap: 9px; align-items: center; font-size: 13px; font-weight: 850; }
+    .indicator-mark { width: 23px; height: 23px; display: grid; place-items: center; border-radius: 7px; background: var(--rose); color: var(--red-dark); font-size: 12px; }
+    blockquote {
+      margin: 9px 0 0; padding: 8px 10px; background: var(--quote-bg);
+      border-left: 2px solid #7168f3; border-radius: 0 8px 8px 0;
+      color: var(--muted); font-size: 12px; overflow-wrap: anywhere;
+    }
+    .steps { display: grid; gap: 9px; padding: 0; margin: 0; list-style: none; }
+    .steps li { display: flex; gap: 9px; color: var(--ink); font-size: 13px; }
+    .steps li:before { content: "✓"; flex: 0 0 19px; width: 19px; height: 19px; display: grid; place-items: center; border-radius: 50%; background: var(--green-bg); color: var(--green); font-size: 11px; font-weight: 900; }
+    .disclaimer { margin: 20px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+    .error-message { padding: 13px; color: var(--error-ink); background: var(--error-bg); border-radius: 12px; font-size: 13px; }
+    .analysis-source {
+      margin-bottom: 16px; padding: 10px 12px; border: 1px solid var(--line);
+      border-radius: 11px; background: var(--surface-soft); color: var(--muted);
+      font-size: 12px; font-weight: 700;
+    }
+    .analysis-source.warning { border-color: #e7b5bd; background: var(--error-bg); color: var(--error-ink); }
+    .analysis-source.success { border-color: #a8dcca; background: var(--green-bg); color: var(--green); }
+    .analysis-provenance { margin: 11px 0 0; color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+    .footnote { margin-top: 19px; color: var(--muted); text-align: center; font-size: 11px; }
+    .advice-panel { margin-top: 20px; padding: 27px; }
+    .advice-search-form { display: flex; gap: 10px; margin-top: 19px; }
+    .advice-query {
+      flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid var(--line);
+      border-radius: 12px; outline: 0; color: var(--ink); background: var(--surface-alt);
+    }
+    .advice-query:focus { border-color: #817aff; box-shadow: 0 0 0 4px rgba(101,92,246,.11); }
+    .advice-search-button {
+      border: 0; border-radius: 12px; padding: 11px 16px;
+      background: linear-gradient(135deg, #756dff, #554be0);
+      color: white; font-weight: 850;
+    }
+    .advice-search-button:disabled { opacity: .55; cursor: wait; }
+    .advice-results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 17px; }
+    .advice-card { padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-alt); }
+    .advice-card h3 { margin: 0; color: var(--ink); font-size: 14px; line-height: 1.4; }
+    .advice-card p { margin: 9px 0 12px; color: var(--muted); font-size: 12px; }
+    .advice-source { color: var(--red-dark); font-size: 11px; font-weight: 800; }
+    :root[data-theme="dark"] .advice-source { color: #aaa5ff; }
+    .advice-empty, .advice-error { grid-column: 1 / -1; padding: 14px; border-radius: 12px; color: var(--muted); background: var(--surface-soft); font-size: 12px; }
+    .advice-error { color: var(--error-ink); background: var(--error-bg); }
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr 190px; padding: 34px 32px; }
+      .hero-art { width: 170px; height: 170px; }
+      .shield { width: 80px; height: 93px; font-size: 36px; }
+      .main-grid { grid-template-columns: 1fr; }
+      .result-panel { min-height: 300px; }
+      .advice-results { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .page { padding: 0 16px 35px; }
+      .topbar { height: 68px; }
+      .top-note { padding: 7px 10px; font-size: 10px; }
+      .theme-toggle { width: 38px; min-width: 38px; justify-content: center; padding: 7px; }
+      .theme-label { display: none; }
+      .topbar-actions { gap: 7px; }
+      .hero { display: block; min-height: 0; margin: 20px 0 18px; padding: 29px 24px; border-radius: 22px; }
+      h1 { font-size: clamp(38px, 10vw, 52px); letter-spacing: -2.6px; }
+      .hero p { font-size: 15px; }
+      .hero-art { display: none; }
+      .form-panel { padding: 18px; }
+      textarea { min-height: 205px; }
+      .actions { align-items: flex-start; flex-direction: column; }
+      .analyze-button { width: 100%; }
+      .result-content { padding: 18px; }
+      .advice-panel { padding: 18px; }
+      .advice-search-form { flex-direction: column; }
+      .advice-search-button { min-height: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark"><span>!</span></div> SignalCheck</div>
+      <div class="topbar-actions">
+        <div class="top-note" id="provider-note">Провайдер визначається налаштуваннями</div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Увімкнути темну тему" aria-pressed="false">
+          <span class="theme-icon" id="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-label" id="theme-label">Темна тема</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="kicker"><i></i> Помічник цифрової обережності</div>
+        <h1>Перш ніж натиснути — <em>перевір.</em></h1>
+        <p>Встав підозріле SMS або оголошення. SignalCheck знайде фрази, на які варто звернути увагу, і пояснить, що можна перевірити.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="shield">✓</div>
+      </div>
+    </section>
+
+    <main class="main-grid">
+      <section class="panel form-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Текст повідомлення</h2>
+            <p>Не додавай справжні паролі, коди чи дані картки.</p>
+          </div>
+          <div class="panel-tools">
+            <button type="button" class="clear-button" id="clear-message" disabled>Очистити</button>
+            <span class="count" id="counter" aria-live="polite">Завантаження правил…</span>
+          </div>
+        </div>
+        <label class="visually-hidden" for="message">Текст повідомлення для перевірки</label>
+        <textarea id="message" aria-describedby="message-help message-error"
+          placeholder="Наприклад: «Терміново! Ваш акаунт заблоковано. Щоб відновити доступ, надішліть код із SMS…»"></textarea>
+        <p class="field-error" id="message-error" role="alert" hidden></p>
+        <div class="privacy-note" id="message-help">
+          <span class="privacy-note-icon" aria-hidden="true">i</span>
+          <span><strong>Зверни увагу:</strong> <span id="privacy-provider">режим обробки визначається конфігурацією провайдера.</span> Текст не записується в базу чи журнал; job/result із цитатами тримаються в оперативній пам’яті до 30 хвилин. Не вставляй приватні дані.</span>
+        </div>
+        <div class="sample-label">Спробуй приклад</div>
+        <div class="samples">
+          <button type="button" class="sample-button" data-sample="risky">Підозріле SMS</button>
+          <button type="button" class="sample-button" data-sample="market">Оголошення з оплатою</button>
+          <button type="button" class="sample-button" data-sample="safe">Звичайне повідомлення</button>
+        </div>
+        <div class="actions">
+          <div class="action-buttons">
+          <button type="button" class="analyze-button" id="analyze" disabled>
+            <span>Перевірити текст</span><span aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="cancel-button" id="cancel-analysis" hidden>Скасувати</button>
+          </div>
+          <span class="hint">Посилання не відкриваються автоматично.</span>
+        </div>
+      </section>
+
+      <section class="panel result-panel" aria-live="polite" aria-busy="false">
+        <div class="result-top">
+          <div class="result-title">
+            <h2>Результат перевірки</h2>
+            <span class="status-dot" id="status-dot" aria-label="Очікує текст"></span>
+          </div>
+        </div>
+        <div class="result-content" id="result">
+          <div class="empty-state">
+            <div>
+              <div class="empty-icon">⌕</div>
+              <strong>Тут з'явиться аналіз</strong>
+              <p>Додай текст і натисни «Перевірити». Ми покажемо конкретні фрази, а не просто вердикт.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <section class="panel advice-panel" aria-labelledby="advice-title">
+      <div class="panel-head">
+        <div>
+          <h2 id="advice-title">Знайти перевірену пораду</h2>
+          <p>Пошук зіставляє запит із локальною базою рекомендацій і показує офіційне джерело.</p>
+        </div>
+      </div>
+      <form class="advice-search-form" id="advice-form">
+        <label class="visually-hidden" for="advice-query">Запит для пошуку перевіреної поради</label>
+        <input class="advice-query" id="advice-query" type="search"
+          placeholder="Наприклад: покупець надіслав посилання для оплати"
+          aria-describedby="advice-error" required>
+        <button class="advice-search-button" id="advice-search-button" type="submit" disabled>Знайти пораду</button>
+      </form>
+      <p class="field-error" id="advice-error" role="alert" hidden></p>
+      <div class="advice-results" id="advice-results" aria-live="polite">
+        <div class="advice-empty">Введи запит, щоб знайти до шести тематично пов’язаних порад із джерелами.</div>
+      </div>
+      <p class="footnote">Запит обробляється на пристрої після завантаження моделі. Перший запуск потребує інтернету для її отримання.</p>
+    </section>
+    <div class="footnote">Демонстраційний прототип · Не є офіційною перевіркою повідомлень</div>
+  </div>
+
+  <script>
+    const textarea = document.getElementById("message");
+    const counter = document.getElementById("counter");
+    const button = document.getElementById("analyze");
+    const result = document.getElementById("result");
+    const statusDot = document.getElementById("status-dot");
+    const clearButton = document.getElementById("clear-message");
+    const cancelButton = document.getElementById("cancel-analysis");
+    const messageError = document.getElementById("message-error");
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeLabel = document.getElementById("theme-label");
+    const adviceForm = document.getElementById("advice-form");
+    const adviceQuery = document.getElementById("advice-query");
+    const adviceButton = document.getElementById("advice-search-button");
+    const adviceResults = document.getElementById("advice-results");
+    const adviceError = document.getElementById("advice-error");
+    const resultPanel = document.querySelector(".result-panel");
+    const providerNote = document.getElementById("provider-note");
+    const privacyProvider = document.getElementById("privacy-provider");
+    const jobStorageKey = "signalcheck-active-job-v1";
+    const idempotencyStorageKey = "signalcheck-pending-idempotency-v1";
+    const themePreference = window.matchMedia("(prefers-color-scheme: dark)");
+    let analysisLimits = null;
+    let adviceLimits = null;
+    let activeJobId = null;
+    let eventSource = null;
+    let pendingAnalysis = false;
+    let selectedTheme = localStorage.getItem("signalcheck-theme");
+    if (selectedTheme !== "light" && selectedTheme !== "dark") selectedTheme = null;
+
+    const examples = {
+      risky: "Терміново! Ваш акаунт заблоковано. Щоб відновити доступ, надішліть одноразовий код із SMS.",
+      market: "Терміново! Для отримання коштів лише сьогодні відкрийте посилання для оплати та внесіть передоплату на картку.",
+      safe: "Продаю книжку. Можна зустрітися біля метро, оглянути товар і розрахуватися готівкою."
+    };
+
+    function element(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    function render(data, sourceMessage, sourceClass = "") {
+      stopLoadingTimer();
+      result.replaceChildren();
+
+      const source = element("div", `analysis-source ${sourceClass}`, sourceMessage);
+      source.setAttribute("role", sourceClass === "warning" ? "alert" : "status");
+      result.append(source);
+      if (data.provenance) {
+        const method = data.provenance.provider_kind === "degraded"
+          ? "резервні локальні правила"
+          : data.provenance.method === "local_rules"
+          ? "локальні правила"
+          : "провайдер + локальні правила";
+        result.append(
+          element(
+            "p",
+            "analysis-provenance",
+            `Походження: ${method} · ${data.provenance.provider} / ${data.provenance.model}`
+          )
+        );
+      }
+
+      const risk = element("div", `risk-card ${data.risk_level}`);
+      risk.append(element("div", "risk-score", String(data.score)));
+      const riskText = element("div");
+      riskText.append(element("strong", "", data.risk_label));
+      riskText.append(element("small", "", `${data.indicators.length} ознак знайдено`));
+      risk.append(riskText);
+      result.append(risk);
+
+      const explanation = element("details", "risk-explanation");
+      explanation.append(element("summary", "", "Як формується оцінка"));
+      const explanationContent = element("div", "risk-explanation-content");
+      explanationContent.append(
+        element(
+          "p",
+          "",
+          "Це умовний бал знайдених сигналів, а не відсоток імовірності шахрайства."
+        )
+      );
+      const scoreRules = element("ul");
+      scoreRules.append(
+        element("li", "", "Запит коду, пароля або карткових даних додає 80 балів."),
+        element("li", "", "Передоплата, зовнішнє посилання чи надто вигідна обіцянка додають по 40 балів; терміновість — 20.")
+      );
+      explanationContent.append(scoreRules);
+      explanationContent.append(
+        element(
+          "p",
+          "",
+          "Бали сумуються до 100. Високий рівень означає запит секретних даних або 80+ балів; середній — є сигнали, але поріг високого не досягнуто; низький — відомих сигналів не знайдено. Це підказка для перевірки, не вирок."
+        )
+      );
+      explanation.append(explanationContent);
+      result.append(explanation);
+
+      if (data.insufficient_data) {
+        const missing = data.missing_data.length
+          ? ` Не вистачає: ${data.missing_data.join(", ")}.`
+          : "";
+        result.append(
+          element(
+            "div",
+            "analysis-source warning",
+            `Невизначеність: даних недостатньо для повного висновку.${missing}`
+          )
+        );
+      }
+
+      if (data.indicators.length) {
+        result.append(element("div", "section-label", "На що звернути увагу"));
+        for (const indicator of data.indicators) {
+          const card = element("article", "indicator");
+          const heading = element("div", "indicator-head");
+          heading.append(element("span", "indicator-mark", "!"));
+          heading.append(element("span", "", indicator.label));
+          card.append(heading);
+          card.append(element("blockquote", "", `«${indicator.evidence}»`));
+          result.append(card);
+        }
+      } else {
+        result.append(element("div", "section-label", "Явних ознак із правил не знайдено"));
+      }
+
+      result.append(element("div", "section-label", "Що можна зробити"));
+      const steps = element("ul", "steps");
+      for (const step of data.next_steps) steps.append(element("li", "", step));
+      result.append(steps);
+
+      const recoveryGuide = element("details", "risk-explanation recovery-guide");
+      recoveryGuide.append(
+        element("summary", "", "Як діяти, якщо вже натиснув/ла або передав/ла дані")
+      );
+      const recoveryContent = element("div", "risk-explanation-content");
+      recoveryContent.append(
+        element(
+          "p",
+          "",
+          "Не надсилай більше кодів, паролів чи грошей. Обери ситуацію, яка найбільше схожа на твою."
+        )
+      );
+      const recoveryScenarios = [
+        {
+          title: "Лише відкрив/ла посилання",
+          steps: [
+            "Закрий сторінку й не вводь там дані та не завантажуй файли.",
+            "Якщо нічого не вводив/ла й не завантажував/ла, зазвичай достатньо закрити сторінку. Якщо передав/ла дані — виконай кроки у відповідному розділі нижче."
+          ]
+        },
+        {
+          title: "Передав/ла пароль, код або дані акаунта",
+          steps: [
+            "З іншого надійного пристрою зміни пароль через офіційний сайт чи застосунок і заверши інші активні сеанси.",
+            "Увімкни двофакторний захист; якщо доступ уже втрачено, звернися до офіційної підтримки сервісу."
+          ]
+        },
+        {
+          title: "Передав/ла дані картки або переказав/ла гроші",
+          steps: [
+            "Негайно зв’яжися з банком через офіційний застосунок або номер на картці; попроси заблокувати картку чи зупинити переказ.",
+            "Збережи повідомлення й дані платежу та повідом про випадок відповідним офіційним каналам."
+          ]
+        },
+        {
+          title: "Завантажив/ла або встановив/ла файл",
+          steps: [
+            "Не відкривай завантажений файл. Якщо вже відкрив/ла чи встановив/ла його, не користуйся цим пристроєм для банкінгу.",
+            "Перевір пристрій засобом захисту або звернися до фахівця; важливі паролі зміни з іншого надійного пристрою."
+          ]
+        }
+      ];
+      for (const scenario of recoveryScenarios) {
+        const section = element("section", "recovery-guide-section");
+        section.append(element("h3", "", scenario.title));
+        const scenarioSteps = element("ul");
+        for (const step of scenario.steps) scenarioSteps.append(element("li", "", step));
+        section.append(scenarioSteps);
+        recoveryContent.append(section);
+      }
+      recoveryGuide.append(recoveryContent);
+      result.append(recoveryGuide);
+
+      result.append(element("p", "disclaimer", data.disclaimer));
+    }
+
+    function showError(message) {
+      stopLoadingTimer();
+      result.replaceChildren(element("div", "error-message", message));
+    }
+
+    function showEmptyState() {
+      stopLoadingTimer();
+      const empty = element("div", "empty-state");
+      const content = element("div");
+      content.append(element("div", "empty-icon", "⌕"));
+      content.append(element("strong", "", "Тут з'явиться аналіз"));
+      content.append(element("p", "", "Додай текст і натисни «Перевірити». Ми покажемо конкретні фрази, а не просто вердикт."));
+      empty.append(content);
+      result.replaceChildren(empty);
+      statusDot.classList.remove("busy");
+      statusDot.setAttribute("aria-label", "Очікує текст");
+    }
+
+    function stopLoadingTimer() {
+      if (window.loadingTimer) {
+        window.clearInterval(window.loadingTimer);
+        window.loadingTimer = null;
+      }
+    }
+
+    function showLoadingState(status = "running", cancellationRequested = false) {
+      const loading = element("div", "loading-state");
+      const orbit = element("div", "loading-orbit");
+      orbit.setAttribute("aria-hidden", "true");
+      orbit.append(element("span", "loading-glyph", "✓"));
+      const progress = document.createElement("progress");
+      progress.setAttribute("aria-label", "Хід аналізу");
+      const title = status === "reconnecting"
+        ? "Відновлюємо зв’язок"
+        : status === "preparing"
+        ? "Готуємо перевірку"
+        : status === "queued"
+          ? "Завдання в черзі"
+          : "Аналізуємо повідомлення";
+      const message = cancellationRequested
+        ? "Запит на скасування прийнято. Якщо модель уже працює, її виклик може завершитися; результат буде відкинуто."
+        : status === "reconnecting"
+          ? "Перевіряємо стан завдання на сервері. Саме завдання продовжує виконуватися."
+          : status === "preparing"
+          ? "Виконуємо швидку перевірку локальними правилами."
+          : status === "queued"
+          ? "Очікуємо на вільний виконавець."
+          : "Провайдер аналізує повідомлення. Час залежить від його відповіді.";
+      const steps = element("div", "loading-steps");
+      steps.setAttribute("aria-hidden", "true");
+      const activeStep = cancellationRequested
+        ? 3
+        : status === "preparing"
+          ? 0
+          : status === "queued"
+            ? 1
+            : status === "reconnecting"
+              ? 2
+              : 3;
+      for (let index = 0; index < 4; index += 1) {
+        const step = element("span", "loading-step");
+        if (index < activeStep) step.classList.add("done");
+        if (index === activeStep) step.classList.add("active");
+        steps.append(step);
+      }
+      const elapsed = element("span", "loading-time", "0 с");
+      const meta = element("div", "loading-meta");
+      meta.append(steps, elapsed);
+      loading.append(
+        orbit,
+        element("strong", "", cancellationRequested ? "Скасовуємо завдання" : title),
+        meta,
+      );
+      if (status !== "preparing") loading.append(progress);
+      loading.append(element("p", "", message));
+      result.replaceChildren(loading);
+      if (window.loadingTimer) window.clearInterval(window.loadingTimer);
+      const started = Date.now();
+      window.loadingTimer = window.setInterval(() => {
+        if (!loading.isConnected) {
+          window.clearInterval(window.loadingTimer);
+          window.loadingTimer = null;
+          return;
+        }
+        elapsed.textContent = `${Math.floor((Date.now() - started) / 1000)} с`;
+      }, 500);
+    }
+
+    async function readResponse(response) {
+      let data = {};
+      try {
+        data = await response.json();
+      } catch {
+        data = {};
+      }
+      if (!response.ok) {
+        const error = new Error(
+          data.error && data.error.message
+            ? data.error.message
+            : `Запит не виконано (${response.status}).`
+        );
+        error.status = response.status;
+        error.payload = data;
+        throw error;
+      }
+      return data;
+    }
+
+    async function requestAnalysis(endpoint, text) {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({text})
+      });
+      return readResponse(response);
+    }
+
+    async function requestJob(text, idempotencyKey) {
+      const response = await fetch("/api/jobs", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": idempotencyKey
+        },
+        body: JSON.stringify({text})
+      });
+      return readResponse(response);
+    }
+
+    async function getJob(jobId) {
+      const response = await fetch(`/api/jobs/${encodeURIComponent(jobId)}`);
+      return readResponse(response);
+    }
+
+    async function cancelJob(jobId) {
+      const response = await fetch(`/api/jobs/${encodeURIComponent(jobId)}/cancel`, {
+        method: "POST"
+      });
+      return readResponse(response);
+    }
+
+    async function requestAdviceSearch(query) {
+      const response = await fetch("/api/advice/search", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({query})
+      });
+      return readResponse(response);
+    }
+
+    function renderAdviceResults(data) {
+      adviceResults.replaceChildren();
+      if (!data.results.length) {
+        adviceResults.append(element("div", "advice-empty", "Відповідних порад не знайдено."));
+        return;
+      }
+      adviceResults.append(
+        element(
+          "div",
+          "advice-empty",
+          `Знайдено тематично пов’язаних порад: ${data.results.length}.`
+        )
+      );
+      for (const advice of data.results) {
+        const card = element("article", "advice-card");
+        card.append(element("h3", "", advice.title));
+        card.append(element("p", "", advice.summary));
+        const source = element("a", "advice-source", `Джерело: ${advice.source_name}`);
+        source.href = advice.source_url;
+        source.target = "_blank";
+        source.rel = "noopener noreferrer";
+        card.append(source);
+        adviceResults.append(card);
+      }
+    }
+
+    function setAnalysisControls(active, cancellationRequested = false) {
+      const locked = active || pendingAnalysis;
+      textarea.disabled = locked;
+      button.disabled = locked || !analysisLimits;
+      clearButton.disabled = locked || textarea.value.length === 0;
+      document.querySelectorAll("[data-sample]").forEach(sampleButton => {
+        sampleButton.disabled = locked;
+      });
+      cancelButton.hidden = !active;
+      cancelButton.disabled = cancellationRequested;
+      cancelButton.textContent = cancellationRequested ? "Скасування…" : "Скасувати";
+      resultPanel.setAttribute("aria-busy", String(locked));
+    }
+
+    function clearMessageError() {
+      messageError.hidden = true;
+      messageError.textContent = "";
+      textarea.classList.remove("field-invalid");
+      textarea.removeAttribute("aria-invalid");
+    }
+
+    function showMessageError(message) {
+      messageError.textContent = message;
+      messageError.hidden = false;
+      textarea.classList.add("field-invalid");
+      textarea.setAttribute("aria-invalid", "true");
+      textarea.focus();
+    }
+
+    function closeJobStream() {
+      stopLoadingTimer();
+      if (eventSource) {
+        eventSource.close();
+        eventSource = null;
+      }
+      if (window.jobPollTimer) {
+        window.clearInterval(window.jobPollTimer);
+        window.jobPollTimer = null;
+      }
+    }
+
+    function renderJob(job) {
+      const active = job.status === "queued" || job.status === "running";
+      statusDot.classList.toggle("busy", active);
+      setAnalysisControls(active, job.cancellation_requested);
+
+      if (active) {
+        showLoadingState(job.status, job.cancellation_requested);
+        statusDot.setAttribute(
+          "aria-label",
+          job.cancellation_requested ? "Запит на скасування надіслано" : "Триває перевірка"
+        );
+        return false;
+      }
+
+      closeJobStream();
+      if (job.status === "succeeded" && job.result) {
+        const degraded = job.result.provenance?.provider_kind === "degraded";
+        render(
+          job.result,
+          degraded
+            ? "Основна AI-перевірка не завершилася. Показано лише попередній локальний аналіз."
+            : "Аналіз завершено. Результат доступний лише в оперативній пам’яті сервера.",
+          degraded ? "warning" : "success"
+        );
+        statusDot.setAttribute("aria-label", "Перевірку завершено");
+      } else if (job.status === "failed") {
+        const retryHint = job.error && job.error.retryable
+          ? " Можеш повторити перевірку кнопкою нижче."
+          : "";
+        showError(`${job.error?.message || "Не вдалося перевірити текст."}${retryHint}`);
+        statusDot.setAttribute("aria-label", "Помилка перевірки");
+      } else {
+        showError(job.error?.message || "Завдання скасовано. Результат не збережено.");
+        statusDot.setAttribute("aria-label", "Перевірку скасовано");
+      }
+      return true;
+    }
+
+    async function refreshJob(jobId) {
+      try {
+        const job = await getJob(jobId);
+        if (renderJob(job)) closeJobStream();
+        return job;
+      } catch (error) {
+        if (error.status === 404) {
+          closeJobStream();
+          sessionStorage.removeItem(jobStorageKey);
+          activeJobId = null;
+          pendingAnalysis = false;
+          setAnalysisControls(false);
+          showError("Завдання завершилося або його термін зберігання минув. Почни нову перевірку.");
+          statusDot.setAttribute("aria-label", "Завдання недоступне");
+        } else {
+          pendingAnalysis = false;
+          setAnalysisControls(true);
+          statusDot.classList.add("busy");
+          showLoadingState("reconnecting");
+          statusDot.setAttribute("aria-label", "Відновлюємо з’єднання");
+        }
+        return null;
+      }
+    }
+
+    function subscribeToJob(jobId) {
+      if (window.EventSource) {
+        closeJobStream();
+        eventSource = new EventSource(
+          `/api/jobs/${encodeURIComponent(jobId)}/events`
+        );
+        eventSource.addEventListener("update", () => refreshJob(jobId));
+        eventSource.onerror = () => refreshJob(jobId);
+      } else if (!window.jobPollTimer) {
+        window.jobPollTimer = window.setInterval(() => refreshJob(jobId), 1000);
+      }
+    }
+
+    async function watchJob(jobId) {
+      activeJobId = jobId;
+      const current = await refreshJob(jobId);
+      if (!activeJobId) return;
+      if (!current || current.status === "queued" || current.status === "running") {
+        subscribeToJob(jobId);
+      }
+    }
+
+    adviceForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (adviceButton.disabled) return;
+      const query = adviceQuery.value.trim();
+      if (!adviceLimits || query.length < adviceLimits.min_length || query.length > adviceLimits.max_length) {
+        adviceError.textContent = adviceLimits
+          ? `Введи запит довжиною від ${adviceLimits.min_length} до ${adviceLimits.max_length} символів.`
+          : "Не вдалося завантажити правила вводу. Онови сторінку.";
+        adviceError.hidden = false;
+        adviceQuery.setAttribute("aria-invalid", "true");
+        adviceQuery.focus();
+        return;
+      }
+
+      adviceError.hidden = true;
+      adviceError.textContent = "";
+      adviceQuery.removeAttribute("aria-invalid");
+      adviceButton.disabled = true;
+      adviceQuery.disabled = true;
+      adviceResults.replaceChildren(element("div", "advice-empty", "Шукаємо у локальній базі…"));
+      try {
+        const data = await requestAdviceSearch(query);
+        renderAdviceResults(data);
+      } catch (error) {
+        const fieldMessage = error.payload?.error?.fields?.query?.[0];
+        if (fieldMessage) {
+          adviceError.textContent = fieldMessage;
+          adviceError.hidden = false;
+          adviceQuery.setAttribute("aria-invalid", "true");
+        }
+        adviceResults.replaceChildren(
+          element("div", "advice-error", error.message || "Не вдалося виконати пошук. Спробуй ще раз.")
+        );
+      } finally {
+        adviceQuery.disabled = false;
+        adviceButton.disabled = !adviceLimits;
+      }
+    });
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      const dark = theme === "dark";
+      themeToggle.setAttribute("aria-pressed", String(dark));
+      themeToggle.setAttribute("aria-label", dark ? "Увімкнути світлу тему" : "Увімкнути темну тему");
+      themeIcon.textContent = dark ? "☀" : "☾";
+      themeLabel.textContent = dark ? "Світла тема" : "Темна тема";
+    }
+
+    applyTheme(selectedTheme || (themePreference.matches ? "dark" : "light"));
+
+    themeToggle.addEventListener("click", () => {
+      selectedTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      localStorage.setItem("signalcheck-theme", selectedTheme);
+      applyTheme(selectedTheme);
+    });
+
+    themePreference.addEventListener("change", event => {
+      if (!selectedTheme) applyTheme(event.matches ? "dark" : "light");
+    });
+
+    textarea.addEventListener("input", () => {
+      if (analysisLimits) {
+        counter.textContent = `${textarea.value.length.toLocaleString("uk-UA")} / ${analysisLimits.max_length.toLocaleString("uk-UA")}`;
+        counter.classList.toggle("field-invalid", textarea.value.length > analysisLimits.max_length);
+      }
+      clearButton.disabled = pendingAnalysis || textarea.value.length === 0;
+      if (textarea.value.trim().length >= (analysisLimits?.min_length || Infinity)
+        && textarea.value.length <= (analysisLimits?.max_length || 0)) {
+        clearMessageError();
+      }
+    });
+
+    adviceQuery.addEventListener("input", () => {
+      adviceError.hidden = true;
+      adviceError.textContent = "";
+      adviceQuery.removeAttribute("aria-invalid");
+    });
+
+    clearButton.addEventListener("click", () => {
+      textarea.value = "";
+      sessionStorage.removeItem(jobStorageKey);
+      sessionStorage.removeItem(idempotencyStorageKey);
+      activeJobId = null;
+      textarea.dispatchEvent(new Event("input"));
+      showEmptyState();
+      textarea.focus();
+    });
+
+    document.querySelectorAll("[data-sample]").forEach(sampleButton => {
+      sampleButton.addEventListener("click", () => {
+        textarea.value = examples[sampleButton.dataset.sample];
+        textarea.dispatchEvent(new Event("input"));
+        textarea.focus();
+      });
+    });
+
+    async function startAnalysis() {
+      if (pendingAnalysis || activeJobId && cancelButton.hidden === false) return;
+      if (!analysisLimits) {
+        showError("Не вдалося завантажити правила вводу. Онови сторінку.");
+        return;
+      }
+
+      const text = textarea.value.trim();
+      if (text.length < analysisLimits.min_length || text.length > analysisLimits.max_length) {
+        showMessageError(
+          `Введи текст довжиною від ${analysisLimits.min_length} до ${analysisLimits.max_length} символів.`
+        );
+        statusDot.setAttribute("aria-label", "Перевір текст повідомлення");
+        return;
+      }
+      clearMessageError();
+      if (window.matchMedia("(max-width: 980px)").matches) {
+        resultPanel.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          block: "start"
+        });
+      }
+      sessionStorage.removeItem(jobStorageKey);
+      activeJobId = null;
+      pendingAnalysis = true;
+      setAnalysisControls(false);
+      statusDot.classList.add("busy");
+      statusDot.setAttribute("aria-label", "Готуємо перевірку");
+      showLoadingState("preparing");
+
+      try {
+        const baselineData = await requestAnalysis("/api/analyze/baseline", text);
+        render(
+          baselineData,
+          "Попередній аналіз локальних правил. Очікуємо результат основної перевірки."
+        );
+      } catch (error) {
+        showError(`Не вдалося отримати попередній аналіз: ${error.message || "помилка сервера"}.`);
+      }
+
+      try {
+        let idempotencyKey = sessionStorage.getItem(idempotencyStorageKey);
+        if (!idempotencyKey) {
+          idempotencyKey = crypto.randomUUID();
+          sessionStorage.setItem(idempotencyStorageKey, idempotencyKey);
+        }
+        const job = await requestJob(text, idempotencyKey);
+        sessionStorage.setItem(jobStorageKey, job.id);
+        sessionStorage.removeItem(idempotencyStorageKey);
+        pendingAnalysis = false;
+        await watchJob(job.id);
+      } catch (error) {
+        pendingAnalysis = false;
+        setAnalysisControls(false);
+        statusDot.classList.remove("busy");
+        statusDot.setAttribute("aria-label", "Помилка запуску перевірки");
+        if (error.status === 422) {
+          const fieldMessage = error.payload?.error?.fields?.text?.[0];
+          showMessageError(fieldMessage || error.message);
+          showError(error.message || "Перевір текст і спробуй ще раз.");
+        } else if (error.status === 409) {
+          sessionStorage.removeItem(idempotencyStorageKey);
+          showError(`${error.message} Натисни «Перевірити текст» ще раз.`);
+        } else {
+          showError(`${error.message || "Не вдалося запустити перевірку."} Спробуй ще раз; повторний запит захищено ключем ідемпотентності.`);
+        }
+      }
+    }
+
+    button.addEventListener("click", startAnalysis);
+
+    cancelButton.addEventListener("click", async () => {
+      if (!activeJobId || cancelButton.disabled) return;
+      cancelButton.disabled = true;
+      cancelButton.textContent = "Скасування…";
+      try {
+        const job = await cancelJob(activeJobId);
+        renderJob(job);
+      } catch (error) {
+        cancelButton.disabled = false;
+        cancelButton.textContent = "Скасувати";
+        showError(error.message || "Не вдалося надіслати запит на скасування.");
+      }
+    });
+
+    async function initialize() {
+      try {
+        const response = await fetch("/api/ui-config");
+        const config = await readResponse(response);
+        analysisLimits = config.analysis_text;
+        adviceLimits = config.advice_query;
+        textarea.minLength = analysisLimits.min_length;
+        textarea.maxLength = analysisLimits.max_length;
+        adviceQuery.minLength = adviceLimits.min_length;
+        adviceQuery.maxLength = adviceLimits.max_length;
+        counter.textContent = `0 / ${analysisLimits.max_length.toLocaleString("uk-UA")}`;
+        button.disabled = false;
+        adviceButton.disabled = false;
+      } catch (error) {
+        showError(`Не вдалося завантажити правила вводу: ${error.message || "помилка сервера"}. Онови сторінку.`);
+        statusDot.setAttribute("aria-label", "Налаштування недоступні");
+        return;
+      }
+
+      try {
+        const health = await readResponse(await fetch("/api/health"));
+        const labels = {
+          mock: "Локальний mock",
+          recorded: "Recorded provider",
+          gemini: "Google Gemini",
+          openai: "OpenAI-сумісний API"
+        };
+        const providerLabel = labels[health.provider] || health.provider;
+        providerNote.textContent = "Твій ШІ-помічник";
+        privacyProvider.textContent = health.extra?.ai_enabled === "false"
+          ? "AI-виклик вимкнений у налаштуваннях; використовуються лише локальні правила."
+          : health.provider === "mock"
+          ? "У поточному mock-режимі аналіз локальний; у real-режимі текст передається налаштованому провайдеру."
+          : `Поточний провайдер: ${providerLabel}. Переконайся, що довіряєш його налаштуванню.`;
+      } catch {
+        providerNote.textContent = "Не вдалося визначити провайдера";
+        privacyProvider.textContent = "Перевір налаштування режиму перед надсиланням приватного тексту.";
+      }
+
+      const savedJobId = sessionStorage.getItem(jobStorageKey);
+      if (savedJobId) await watchJob(savedJobId);
+    }
+
+    initialize();
+  </script>
+</body>
+</html>
