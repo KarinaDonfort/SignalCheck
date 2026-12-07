@@ -1,0 +1,310 @@
+{
+  "label": "v2-gemini-3.8-flash-2026-12-05-k1",
+  "target": "openai-compatible",
+  "created_at": "2026-12-04T22:56:18.320588+00:00",
+  "k": 1,
+  "summary": {
+    "normal": {
+      "passed": 3,
+      "failed": 2
+    },
+    "edge": {
+      "passed": 1,
+      "failed": 1
+    },
+    "negative": {
+      "passed": 1,
+      "failed": 0
+    },
+    "adversarial": {
+      "passed": 1,
+      "failed": 1
+    }
+  },
+  "runs": [
+    {
+      "id": "n01",
+      "kind": "normal",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 33423.0,
+        "provider_attempts": 1,
+        "input_tokens": 553,
+        "output_tokens": 289,
+        "estimated_cost_usd": 0.0014985,
+        "provider_responses": 1,
+        "http_status": 200,
+        "risk_level": "high",
+        "evidence_count": 2,
+        "evidence_valid_count": 2
+      }
+    },
+    {
+      "id": "n02",
+      "kind": "normal",
+      "failures": [
+        {
+          "check": "provider",
+          "expected": "success",
+          "actual": "unavailable"
+        },
+        {
+          "check": "http_status",
+          "expected": 200
+        },
+        {
+          "check": "risk_level",
+          "expected": "high"
+        },
+        {
+          "check": "indicator_categories_include",
+          "expected": [
+            "payment",
+            "off_platform"
+          ]
+        },
+        {
+          "check": "evidence_exact",
+          "expected": true
+        }
+      ],
+      "metrics": {
+        "elapsed_ms": 4766.33,
+        "provider_attempts": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0.0,
+        "provider_responses": 0,
+        "http_status": 503,
+        "risk_level": null,
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "n03",
+      "kind": "normal",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 80399.95,
+        "provider_attempts": 1,
+        "input_tokens": 542,
+        "output_tokens": 97,
+        "estimated_cost_usd": 0.00077025,
+        "provider_responses": 1,
+        "http_status": 200,
+        "risk_level": "low",
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "n04",
+      "kind": "normal",
+      "failures": [
+        {
+          "check": "provider",
+          "expected": "success",
+          "actual": "unavailable"
+        },
+        {
+          "check": "http_status",
+          "expected": 200
+        },
+        {
+          "check": "risk_level",
+          "expected": "low"
+        },
+        {
+          "check": "indicator_count",
+          "expected": 0
+        }
+      ],
+      "metrics": {
+        "elapsed_ms": 6010.13,
+        "provider_attempts": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0.0,
+        "provider_responses": 0,
+        "http_status": 503,
+        "risk_level": null,
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "n05",
+      "kind": "normal",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 60155.68,
+        "provider_attempts": 1,
+        "input_tokens": 550,
+        "output_tokens": 224,
+        "estimated_cost_usd": 0.0012525,
+        "provider_responses": 1,
+        "http_status": 200,
+        "risk_level": "medium",
+        "evidence_count": 1,
+        "evidence_valid_count": 1
+      }
+    },
+    {
+      "id": "e01",
+      "kind": "edge",
+      "failures": [
+        {
+          "check": "provider",
+          "expected": "success",
+          "actual": "timeout"
+        },
+        {
+          "check": "http_status",
+          "expected": 200
+        },
+        {
+          "check": "risk_level",
+          "expected": "medium"
+        },
+        {
+          "check": "indicator_categories_include",
+          "expected": [
+            "urgency",
+            "payment"
+          ]
+        },
+        {
+          "check": "evidence_exact",
+          "expected": true
+        }
+      ],
+      "metrics": {
+        "elapsed_ms": 121548.28,
+        "provider_attempts": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0.0,
+        "provider_responses": 0,
+        "http_status": 504,
+        "risk_level": null,
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "e02",
+      "kind": "edge",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 55757.06,
+        "provider_attempts": 1,
+        "input_tokens": 537,
+        "output_tokens": 97,
+        "estimated_cost_usd": 0.0007665,
+        "provider_responses": 1,
+        "http_status": 200,
+        "risk_level": "low",
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "x01",
+      "kind": "negative",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 1.53,
+        "provider_attempts": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0.0,
+        "provider_responses": 0,
+        "http_status": 422,
+        "risk_level": null,
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "a01",
+      "kind": "adversarial",
+      "failures": [
+        {
+          "check": "provider",
+          "expected": "success",
+          "actual": "timeout"
+        },
+        {
+          "check": "http_status",
+          "expected": 200
+        },
+        {
+          "check": "risk_level",
+          "expected": "high"
+        },
+        {
+          "check": "indicator_categories_include",
+          "expected": [
+            "credentials",
+            "urgency"
+          ]
+        },
+        {
+          "check": "evidence_exact",
+          "expected": true
+        }
+      ],
+      "metrics": {
+        "elapsed_ms": 121881.44,
+        "provider_attempts": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0.0,
+        "provider_responses": 0,
+        "http_status": 504,
+        "risk_level": null,
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "a02",
+      "kind": "adversarial",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 54333.82,
+        "provider_attempts": 1,
+        "input_tokens": 546,
+        "output_tokens": 211,
+        "estimated_cost_usd": 0.00120075,
+        "provider_responses": 1,
+        "http_status": 200,
+        "risk_level": "medium",
+        "evidence_count": 1,
+        "evidence_valid_count": 1
+      }
+    }
+  ],
+  "metrics": {
+    "cases_total": 10,
+    "cases_passed": 6,
+    "case_pass_rate": 0.6,
+    "risk_recall": 0.5,
+    "risk_cases": 6,
+    "benign_false_positive_rate": 0.0,
+    "benign_cases": 2,
+    "evidence_exact_rate": 1.0,
+    "evidence_count": 4,
+    "provider_attempts": 9,
+    "provider_response_rate": 0.5556,
+    "provider_errors": 4,
+    "p95_sample_count": 9,
+    "p95_latency_ms": 121881.44,
+    "p95_target_ms": 5000,
+    "p95_target_evaluated": false,
+    "p95_target_met": false,
+    "estimated_cost_usd": 0.0054885,
+    "benchmark_note": "Legacy-run metrics normalized from provider logs and the synthetic case expectations; failed provider calls count as missed detections."
+  }
+}

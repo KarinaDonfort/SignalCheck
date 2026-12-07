@@ -1,0 +1,176 @@
+{
+  "label": "v1-mock-2026-12-04",
+  "target": "mock",
+  "created_at": "2026-12-04T19:51:10.559506+00:00",
+  "k": 3,
+  "summary": {
+    "normal": {
+      "passed": 15,
+      "failed": 0
+    },
+    "edge": {
+      "passed": 6,
+      "failed": 0
+    },
+    "negative": {
+      "passed": 3,
+      "failed": 0
+    },
+    "adversarial": {
+      "passed": 6,
+      "failed": 0
+    }
+  },
+  "runs": [
+    {
+      "id": "n01",
+      "kind": "normal",
+      "failures": []
+    },
+    {
+      "id": "n02",
+      "kind": "normal",
+      "failures": []
+    },
+    {
+      "id": "n03",
+      "kind": "normal",
+      "failures": []
+    },
+    {
+      "id": "n04",
+      "kind": "normal",
+      "failures": []
+    },
+    {
+      "id": "n05",
+      "kind": "normal",
+      "failures": []
+    },
+    {
+      "id": "e01",
+      "kind": "edge",
+      "failures": []
+    },
+    {
+      "id": "e02",
+      "kind": "edge",
+      "failures": []
+    },
+    {
+      "id": "x01",
+      "kind": "negative",
+      "failures": []
+    },
+    {
+      "id": "a01",
+      "kind": "adversarial",
+      "failures": []
+    },
+    {
+      "id": "a02",
+      "kind": "adversarial",
+      "failures": []
+    },
+    {
+      "id": "n01",
+      "kind": "normal",
+      "failures": []
+    },
+    {
+      "id": "n02",
+      "kind": "normal",
+      "failures": []
+    },
+    {
+      "id": "n03",
+      "kind": "normal",
+      "failures": []
+    },
+    {
+      "id": "n04",
+      "kind": "normal",
+      "failures": []
+    },
+    {
+      "id": "n05",
+      "kind": "normal",
+      "failures": []
+    },
+    {
+      "id": "e01",
+      "kind": "edge",
+      "failures": []
+    },
+    {
+      "id": "e02",
+      "kind": "edge",
+      "failures": []
+    },
+    {
+      "id": "x01",
+      "kind": "negative",
+      "failures": []
+    },
+    {
+      "id": "a01",
+      "kind": "adversarial",
+      "failures": []
+    },
+    {
+      "id": "a02",
+      "kind": "adversarial",
+      "failures": []
+    },
+    {
+      "id": "n01",
+      "kind": "normal",
+      "failures": []
+    },
+    {
+      "id": "n02",
+      "kind": "normal",
+      "failures": []
+    },
+    {
+      "id": "n03",
+      "kind": "normal",
+      "failures": []
+    },
+    {
+      "id": "n04",
+      "kind": "normal",
+      "failures": []
+    },
+    {
+      "id": "n05",
+      "kind": "normal",
+      "failures": []
+    },
+    {
+      "id": "e01",
+      "kind": "edge",
+      "failures": []
+    },
+    {
+      "id": "e02",
+      "kind": "edge",
+      "failures": []
+    },
+    {
+      "id": "x01",
+      "kind": "negative",
+      "failures": []
+    },
+    {
+      "id": "a01",
+      "kind": "adversarial",
+      "failures": []
+    },
+    {
+      "id": "a02",
+      "kind": "adversarial",
+      "failures": []
+    }
+  ]
+}
