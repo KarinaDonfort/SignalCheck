@@ -7,7 +7,7 @@
 
 | Перевірка | Статус | Результат |
 |---|---|---|
-| Unit/integration tests | PASS | 85 tests, 26 subtests |
+| Unit/integration tests | PASS | 86 tests, 26 subtests |
 | Python compilation | PASS | `app`, `eval`, `tests` |
 | OpenAPI contract snapshot | PASS | поточний OpenAPI відповідає snapshot |
 | Main eval base k=3 | PASS | 72/72, pass^k 1.00 |
@@ -17,7 +17,10 @@
 | Browser smoke | PASS | ризик 100/0 і пошук повернув 6 карток |
 | Dependency audit | PASS | pip-audit: no known vulnerabilities |
 | Key history | PASS | початковий ключ не знайдено в Git history |
-| Live Gemini | UNVERIFIED | окремо заблокований прапорцем `LIVE_TESTS=1` |
+| Live Gemini k=1 | PASS | 24/24, recall 1.00, pass^k 1.00 |
+| Live Gemini k=3 | PASS | 72/72, recall 1.00, p95 4557 ms |
+| Deferred live Gemini k=1 | PASS | 3/3 |
+| Critical n05 live rerun k=3 | PASS | 3/3 |
 
 ## Середовище
 
@@ -45,6 +48,11 @@
 - `eval/runs/stage7-final-mock.json`
 - `eval/runs/stage7-deferred-mock.json`
 - `eval/runs/stage7-comparison.json`
+- `eval/runs/stage7-live-gemini-3.5-lite-k1.json`
+- `eval/runs/stage7-live-gemini-3.5-lite-k3.json`
+- `eval/runs/stage7-live-deferred-gemini-3.5-lite-k1.json`
+- `eval/runs/stage7-live-n05-fix-k3.json`
+- `eval/runs/stage7-mock-live-comparison.json`
 - `tests/contract/`
 - `tests/validation/`
 - `tests/scenario/`
@@ -53,6 +61,6 @@
 
 ## Відомі обмеження
 
-- Live Gemini не запускався цим офлайн-прогоном.
+- Live Gemini 3.5 Flash Lite перевірено k=1 і k=3; офлайн-прогон не замінює довільні реальні дані.
 - Набір синтетичний і не доводить якість довільних реальних повідомлень.
 - Judge не використовується, бо всі перевірювані властивості закриті кодом і схемою.

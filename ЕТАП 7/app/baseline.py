@@ -117,12 +117,43 @@ def analyze_text(text: str) -> StructuredAnalysis:
     return _build_analysis(indicators)
 
 
+def _indicator_category_matches_text(category: str, evidence: str) -> bool:
+    evidence_lower = evidence.lower()
+    patterns = {
+        "credentials": (
+            r"\b(?:sms-код|одноразов\w*\s+код|код\s+підтвердження|"
+            r"cvv|cvc|pin|пароль|дані\s+картки)\b"
+        ),
+        "payment": (
+            r"\b(?:передоплат\w*|аванс\w*|завдаток|переказ\w*|"
+            r"оплат\w*|комісі\w*|на\s+картку)\b"
+        ),
+        "off_platform": (
+            r"\b(?:посилання|перейдіть|переходьте|відкрийте|telegram|"
+            r"телеграм|viber|вайбер|whatsapp|поза\s+платформою|"
+            r"поза\s+майданчиком)\b"
+        ),
+        "too_good": (
+            r"\b(?:гарантован\w*|100\s*%|без\s+ризику|без\s+вкладень|"
+            r"заробіток|прибуток|дохід)\b"
+        ),
+        "urgency": (
+            r"\b(?:терміново|негайно|лише\s+сьогодні|тільки\s+сьогодні|"
+            r"залишило(?:сь|ся)|до\s+кінця\s+дня|останній\s+шанс|дійте\s+зараз)\b"
+        ),
+    }
+    pattern = patterns.get(category)
+    return bool(pattern and re.search(pattern, evidence_lower, re.IGNORECASE))
+
+
 def reconcile_analysis(
     text: str,
     proposed: StructuredAnalysis,
 ) -> StructuredAnalysis:
     indicators_by_category: dict[str, Indicator] = {}
     for indicator in proposed.indicators:
+        if not _indicator_category_matches_text(indicator.category, indicator.evidence):
+            continue
         indicators_by_category.setdefault(
             indicator.category,
             Indicator(

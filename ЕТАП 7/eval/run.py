@@ -108,6 +108,9 @@ def evaluate_case(
             metrics["evidence_valid_count"] = sum(
                 item["evidence"] in case["input"]["text"] for item in indicators
             )
+            metrics["provider_kind"] = result["provenance"]["provider_kind"]
+            metrics["provider_name"] = result["provenance"]["provider"]
+            metrics["model"] = result["provenance"]["model"]
         else:
             metrics.update(
                 {
@@ -115,6 +118,9 @@ def evaluate_case(
                     "indicator_categories": [],
                     "evidence_count": 0,
                     "evidence_valid_count": 0,
+                    "provider_kind": None,
+                    "provider_name": None,
+                    "model": None,
                 }
             )
     return failures
@@ -226,6 +232,10 @@ def main() -> int:
         "--kinds",
         help="Тільки види прикладів через кому: normal,edge,negative,adversarial",
     )
+    parser.add_argument(
+        "--ids",
+        help="Тільки приклади з указаними ID через кому",
+    )
     args = parser.parse_args()
 
     if args.target not in {"mock", "openai-compatible"}:
@@ -239,6 +249,11 @@ def main() -> int:
         cases = [case for case in cases if case["kind"] in allowed]
         if not cases:
             raise SystemExit("Після фільтрації набору не залишилося прикладів")
+    if args.ids:
+        allowed_ids = {item.strip() for item in args.ids.split(",") if item.strip()}
+        cases = [case for case in cases if case["id"] in allowed_ids]
+        if not cases:
+            raise SystemExit("Після фільтрації за ID не залишилося прикладів")
     runs = []
     for _ in range(args.k):
         for case in cases:

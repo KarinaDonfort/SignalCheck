@@ -111,6 +111,15 @@ python -m eval.compare eval/runs/stage7-base-mock.json eval/runs/stage7-final-mo
 - регресій: немає;
 - mock cost: $0.
 
+Live Gemini 3.5 Flash Lite:
+
+- k=1: 24/24, recall 1.00, false-positive 0.00, p95 6632.18 ms,
+  estimated cost $0.023094;
+- критичний n05 повторно: 3/3 у live k=3;
+- k=3: 72/72, pass^k 1.00, recall 1.00, false-positive 0.00,
+  p95 4557.39 ms, estimated cost $0.0402315;
+- відкладені live-кейси: 3/3.
+
 Live Gemini не запускається без явного `LIVE_TESTS=1`.
 
 ## Відомі обмеження
