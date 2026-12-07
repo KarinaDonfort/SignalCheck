@@ -1,0 +1,55 @@
+{
+  "cases": 6,
+  "passed": 6,
+  "failed": 0,
+  "rows": [
+    {
+      "kind": "timeout",
+      "error_kind": "timeout",
+      "retryable": true,
+      "status_code": 504,
+      "retry_after_s": null,
+      "passed": true
+    },
+    {
+      "kind": "rate_limit",
+      "error_kind": "rate_limit",
+      "retryable": true,
+      "status_code": 429,
+      "retry_after_s": 1,
+      "passed": true
+    },
+    {
+      "kind": "auth",
+      "error_kind": "auth",
+      "retryable": false,
+      "status_code": 502,
+      "retry_after_s": null,
+      "passed": true
+    },
+    {
+      "kind": "unavailable",
+      "error_kind": "provider_unavailable",
+      "retryable": true,
+      "status_code": 503,
+      "retry_after_s": null,
+      "passed": true
+    },
+    {
+      "kind": "invalid_json",
+      "error_kind": "invalid_output",
+      "retryable": false,
+      "status_code": 502,
+      "retry_after_s": null,
+      "passed": true
+    },
+    {
+      "kind": "mid_stream",
+      "error_kind": "provider_interrupted",
+      "retryable": true,
+      "status_code": 503,
+      "retry_after_s": null,
+      "passed": true
+    }
+  ]
+}

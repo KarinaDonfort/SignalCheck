@@ -1,0 +1,137 @@
+{
+  "cases": 10,
+  "cache_parity": 10,
+  "all_cache_results_match": true,
+  "rows": [
+    {
+      "id": "sms-code",
+      "same_uncached_vs_cache_bypass": true,
+      "same_uncached_vs_cached": true,
+      "uncached_cached_flag": false,
+      "bypass_cached_flag": true,
+      "cache_hit_flag": true,
+      "retrieved_ids": [
+        "sms-code",
+        "payment-link"
+      ],
+      "expected_id": "secret-data"
+    },
+    {
+      "id": "bank-number",
+      "same_uncached_vs_cache_bypass": true,
+      "same_uncached_vs_cached": true,
+      "uncached_cached_flag": false,
+      "bypass_cached_flag": true,
+      "cache_hit_flag": true,
+      "retrieved_ids": [
+        "payment-link",
+        "sms-code"
+      ],
+      "expected_id": "verify-bank-contact"
+    },
+    {
+      "id": "buyer-link",
+      "same_uncached_vs_cache_bypass": true,
+      "same_uncached_vs_cached": true,
+      "uncached_cached_flag": false,
+      "bypass_cached_flag": true,
+      "cache_hit_flag": true,
+      "retrieved_ids": [
+        "payment-link",
+        "sms-code"
+      ],
+      "expected_id": "payment-link"
+    },
+    {
+      "id": "message-link",
+      "same_uncached_vs_cache_bypass": true,
+      "same_uncached_vs_cached": true,
+      "uncached_cached_flag": false,
+      "bypass_cached_flag": true,
+      "cache_hit_flag": true,
+      "retrieved_ids": [
+        "payment-link",
+        "sms-code"
+      ],
+      "expected_id": "phishing-link"
+    },
+    {
+      "id": "account-security",
+      "same_uncached_vs_cache_bypass": true,
+      "same_uncached_vs_cached": true,
+      "uncached_cached_flag": false,
+      "bypass_cached_flag": true,
+      "cache_hit_flag": true,
+      "retrieved_ids": [
+        "payment-link",
+        "sms-code"
+      ],
+      "expected_id": "account-protection"
+    },
+    {
+      "id": "seller-deposit",
+      "same_uncached_vs_cache_bypass": true,
+      "same_uncached_vs_cached": true,
+      "uncached_cached_flag": false,
+      "bypass_cached_flag": true,
+      "cache_hit_flag": true,
+      "retrieved_ids": [
+        "payment-link",
+        "sms-code"
+      ],
+      "expected_id": "advance-payment"
+    },
+    {
+      "id": "payment-screenshot",
+      "same_uncached_vs_cache_bypass": true,
+      "same_uncached_vs_cached": true,
+      "uncached_cached_flag": false,
+      "bypass_cached_flag": true,
+      "cache_hit_flag": true,
+      "retrieved_ids": [
+        "payment-link",
+        "sms-code"
+      ],
+      "expected_id": "verify-payment"
+    },
+    {
+      "id": "urgent-demand",
+      "same_uncached_vs_cache_bypass": true,
+      "same_uncached_vs_cached": true,
+      "uncached_cached_flag": false,
+      "bypass_cached_flag": true,
+      "cache_hit_flag": true,
+      "retrieved_ids": [
+        "payment-link",
+        "sms-code"
+      ],
+      "expected_id": "resist-pressure"
+    },
+    {
+      "id": "card-security",
+      "same_uncached_vs_cache_bypass": true,
+      "same_uncached_vs_cached": true,
+      "uncached_cached_flag": false,
+      "bypass_cached_flag": true,
+      "cache_hit_flag": true,
+      "retrieved_ids": [
+        "payment-link",
+        "sms-code"
+      ],
+      "expected_id": "secret-data"
+    },
+    {
+      "id": "safe-transfer",
+      "same_uncached_vs_cache_bypass": true,
+      "same_uncached_vs_cached": true,
+      "uncached_cached_flag": false,
+      "bypass_cached_flag": true,
+      "cache_hit_flag": true,
+      "retrieved_ids": [
+        "payment-link",
+        "sms-code"
+      ],
+      "expected_id": "verify-bank-contact"
+    }
+  ]
+}

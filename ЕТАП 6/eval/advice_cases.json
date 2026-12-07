@@ -1,0 +1,52 @@
+[
+  {
+    "id": "sms-code",
+    "query": "Чи можна переслати код із SMS людині, яка каже, що підтверджує мій переказ?",
+    "expected_id": "secret-data"
+  },
+  {
+    "id": "bank-number",
+    "query": "Як знайти справжній номер банку, якщо мені щойно телефонували?",
+    "expected_id": "verify-bank-contact"
+  },
+  {
+    "id": "buyer-link",
+    "query": "Покупець надіслав посилання, щоб я отримав оплату за товар.",
+    "expected_id": "payment-link"
+  },
+  {
+    "id": "message-link",
+    "query": "Як безпечно перевірити сайт, адресу якого прислали в чаті?",
+    "expected_id": "phishing-link"
+  },
+  {
+    "id": "account-security",
+    "query": "Як зробити вхід до мого банківського профілю безпечнішим?",
+    "expected_id": "account-protection"
+  },
+  {
+    "id": "seller-deposit",
+    "query": "Незнайомий продавець просить завдаток на картку до відправлення товару.",
+    "expected_id": "advance-payment"
+  },
+  {
+    "id": "payment-screenshot",
+    "query": "Покупець показав скриншот переказу, але баланс не змінився.",
+    "expected_id": "verify-payment"
+  },
+  {
+    "id": "urgent-demand",
+    "query": "Мене лякають блокуванням і вимагають діяти негайно.",
+    "expected_id": "resist-pressure"
+  },
+  {
+    "id": "card-security",
+    "query": "Які дані картки й одноразові паролі треба тримати в секреті?",
+    "expected_id": "secret-data"
+  },
+  {
+    "id": "safe-transfer",
+    "query": "Невідомий дзвонить і просить терміново переказати кошти на інший рахунок.",
+    "expected_id": "verify-bank-contact"
+  }
+]

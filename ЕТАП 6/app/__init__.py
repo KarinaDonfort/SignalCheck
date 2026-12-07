@@ -1,0 +1,1 @@
+"""SignalCheck application package."""
