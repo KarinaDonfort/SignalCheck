@@ -19,9 +19,12 @@ class LLMGateway:
         self.settings = settings
         self.telemetry = telemetry
         self.budget = budget
+        self.responses: list[ProviderResponse] = []
+        self.provider_attempts = 0
 
     def generate(self, text: str, request_id: str) -> ProviderResponse:
-        self.budget.check()
+        self.budget.start_call()
+        self.provider_attempts += 1
         request = ProviderRequest(
             request_id=request_id,
             text=text,
@@ -47,6 +50,7 @@ class LLMGateway:
             )
             raise
         self.budget.record(response.cost_usd)
+        self.responses.append(response)
 
         self.telemetry.event(
             request_id,

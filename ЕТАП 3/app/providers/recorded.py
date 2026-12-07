@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from app.models import ProviderRequest, ProviderResponse
-from app.prompting import render_analysis_prompt
+from app.prompting import render_analysis_messages
 from app.providers.base import ProviderError
 from app.providers.openai_compat import OpenAICompatibleProvider
 from app.settings import Settings
@@ -22,7 +22,7 @@ class RecordedProvider:
 
     def generate(self, request: ProviderRequest) -> ProviderResponse:
         self.calls += 1
-        messages = render_analysis_prompt(request.text, self.settings.prompt_version)
+        messages = render_analysis_messages(request.text, self.settings.prompt_version)
         key = hashlib.sha256(
             json.dumps(
                 {

@@ -7,7 +7,6 @@ from fastapi.testclient import TestClient
 
 from app.main import create_app
 from app.models import AnalysisRecord, ProviderResponse, StructuredAnalysis
-from app.providers.mock import MockProvider
 from app.settings import Settings, SettingsError
 from app.storage import MemoryStorage, SQLiteStorage
 
@@ -64,6 +63,27 @@ def test_api_request_uses_mock_and_logs_one_request_id(caplog):
         assert any(f'"layer":"{layer}"' in message for message in request_logs), layer
 
 
+def test_baseline_preview_does_not_call_model_provider():
+    app = create_app(
+        settings=build_settings(
+            mock_failure_rate=1,
+            mock_failure_kind="unavailable",
+        ),
+        storage=MemoryStorage(),
+    )
+    text = "Терміново надішліть одноразовий код із SMS."
+
+    with TestClient(app) as client:
+        response = client.post("/api/analyze/baseline", json={"text": text})
+
+    assert response.status_code == 200
+    result = response.json()
+    assert result["risk_level"] == "high"
+    assert result["request_id"] == response.headers["X-Request-ID"]
+    assert all(indicator["evidence"] in text for indicator in result["indicators"])
+    assert app.state.provider.calls == 0
+
+
 def test_application_service_runs_without_http():
     app = create_app(settings=build_settings(), storage=MemoryStorage())
     response = app.state.service.analyze(
@@ -94,6 +114,7 @@ def test_provider_failure_has_controlled_error_shape():
     assert payload["error"]["retryable"] is True
     assert payload["error"]["request_id"] == response.headers["X-Request-ID"]
     assert "detail" not in payload
+    assert app.state.service.orchestrator.gateway.provider_attempts == 1
 
 
 def test_validation_error_uses_controlled_error_shape():
@@ -184,6 +205,8 @@ def test_invalid_mock_output_is_a_controlled_provider_error():
     payload = response.json()
     assert payload["error"]["kind"] == "invalid_output"
     assert payload["error"]["request_id"] == response.headers["X-Request-ID"]
+    assert app.state.provider.calls == 2
+    assert app.state.service.orchestrator.gateway.provider_attempts == 2
 
 
 def test_provider_quote_not_found_in_input_is_rejected():
@@ -219,6 +242,37 @@ def test_provider_quote_not_found_in_input_is_rejected():
 
     assert response.status_code == 502
     assert response.json()["error"]["kind"] == "invalid_output"
+
+
+def test_model_cannot_mark_explicit_credential_request_low_risk():
+    model_output = StructuredAnalysis(
+        risk_level="low",
+        risk_label="Явних сигналів не знайдено",
+        score=0,
+        indicators=[],
+        next_steps=["Перевірити повідомлення через офіційний канал."],
+        disclaimer="Це попередня перевірка.",
+        insufficient_data=False,
+        missing_data=[],
+    )
+    app = create_app(
+        settings=build_settings(),
+        storage=MemoryStorage(),
+        provider=FixedOutputProvider(model_output),
+    )
+
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/analyze",
+            json={"text": "Терміново! Надішліть одноразовий код із SMS для доступу."},
+        )
+
+    assert response.status_code == 200
+    result = response.json()
+    assert result["risk_level"] == "high"
+    assert {"credentials", "urgency"} == {
+        indicator["category"] for indicator in result["indicators"]
+    }
 
 
 def test_gemini_configuration_can_use_mock_provider_without_network():

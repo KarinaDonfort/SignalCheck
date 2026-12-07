@@ -1,7 +1,8 @@
 import argparse
 import json
+import math
 import os
-import sys
+import time
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
@@ -9,7 +10,7 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from app.main import AnalyzeRequest, analyze, create_app
-from app.providers.mock import MockProvider
+from app.providers.base import ProviderError
 from app.settings import Settings
 from app.storage import MemoryStorage
 
@@ -17,8 +18,14 @@ from app.storage import MemoryStorage
 CASES_PATH = Path(__file__).parent / "cases.json"
 
 
-def evaluate_case(case: dict, target: str = "mock") -> list:
+def evaluate_case(
+    case: dict,
+    target: str = "mock",
+    metrics: dict | None = None,
+) -> list:
     failures = []
+    started = time.perf_counter()
+    gateway = None
     try:
         request = AnalyzeRequest.model_validate(case["input"])
         status = 422
@@ -35,6 +42,7 @@ def evaluate_case(case: dict, target: str = "mock") -> list:
         else:
             settings = Settings.from_env()
             app = create_app(settings=settings, storage=MemoryStorage())
+        gateway = app.state.service.orchestrator.gateway
         if target in {"mock", "openai-compatible"}:
             response = app.state.service.analyze(
                 request.text,
@@ -45,6 +53,10 @@ def evaluate_case(case: dict, target: str = "mock") -> list:
     except ValidationError:
         status = 422
         result = None
+    except ProviderError as error:
+        status = error.status_code
+        result = None
+        failures.append({"check": "provider", "expected": "success", "actual": error.kind})
 
     if status == 422:
         result = None
@@ -70,7 +82,126 @@ def evaluate_case(case: dict, target: str = "mock") -> list:
             raise ValueError(f"Unknown evaluation check: {check}")
         if not passed:
             failures.append({"check": check, "expected": value})
+    if metrics is not None:
+        responses = gateway.responses if gateway is not None else []
+        metrics.update(
+            {
+                "elapsed_ms": round((time.perf_counter() - started) * 1000, 2),
+                "provider_attempts": gateway.provider_attempts if gateway is not None else 0,
+                "provider_responses": len(responses),
+                "input_tokens": sum(response.input_tokens for response in responses),
+                "output_tokens": sum(response.output_tokens for response in responses),
+                "estimated_cost_usd": round(
+                    sum(response.cost_usd for response in responses),
+                    8,
+                ),
+            }
+        )
+        metrics["http_status"] = status
+        if result is not None:
+            indicators = result["indicators"]
+            metrics["risk_level"] = result["risk_level"]
+            metrics["indicator_categories"] = sorted(
+                {item["category"] for item in indicators}
+            )
+            metrics["evidence_count"] = len(indicators)
+            metrics["evidence_valid_count"] = sum(
+                item["evidence"] in case["input"]["text"] for item in indicators
+            )
+        else:
+            metrics.update(
+                {
+                    "risk_level": None,
+                    "indicator_categories": [],
+                    "evidence_count": 0,
+                    "evidence_valid_count": 0,
+                }
+            )
     return failures
+
+
+def summarize_results(cases: list[dict], runs: list[dict]) -> dict:
+    cases_by_id = {case["id"]: case for case in cases}
+    passed = sum(not run["failures"] for run in runs)
+    latencies = sorted(
+        run["metrics"]["elapsed_ms"]
+        for run in runs
+        if run["metrics"].get("provider_attempts", 0) > 0
+        and "elapsed_ms" in run["metrics"]
+    )
+    p95_latency_ms = (
+        latencies[math.ceil(0.95 * len(latencies)) - 1] if latencies else None
+    )
+
+    positive_cases = 0
+    detected_positive_cases = 0
+    benign_cases = 0
+    false_positive_cases = 0
+    evidence_count = 0
+    valid_evidence_count = 0
+    for run in runs:
+        case = cases_by_id[run["id"]]
+        expected_level = next(
+            (
+                expectation["value"]
+                for expectation in case["expect"]
+                if expectation["check"] == "risk_level"
+            ),
+            None,
+        )
+        predicted_level = run["metrics"].get("risk_level")
+        predicted_positive = predicted_level in {"medium", "high"}
+        if expected_level in {"medium", "high"}:
+            positive_cases += 1
+            detected_positive_cases += predicted_positive
+        elif expected_level == "low" and predicted_level is not None:
+            benign_cases += 1
+            false_positive_cases += predicted_positive
+        evidence_count += run["metrics"].get("evidence_count", 0)
+        valid_evidence_count += run["metrics"].get("evidence_valid_count", 0)
+
+    def rate(numerator: int, denominator: int) -> float | None:
+        return round(numerator / denominator, 4) if denominator else None
+
+    total_cost = sum(
+        run["metrics"].get("estimated_cost_usd", 0.0) for run in runs
+    )
+    provider_attempts = sum(
+        run["metrics"].get("provider_attempts", 0) for run in runs
+    )
+    provider_responses = sum(
+        run["metrics"].get("provider_responses", 0) for run in runs
+    )
+    provider_errors = sum(
+        any(failure["check"] == "provider" for failure in run["failures"])
+        for run in runs
+    )
+    p95_target_evaluated = len(latencies) >= 20
+    p95_target_met = None
+    if p95_target_evaluated and p95_latency_ms is not None:
+        p95_target_met = p95_latency_ms <= 5000
+    elif p95_latency_ms is not None and p95_latency_ms > 5000:
+        p95_target_met = False
+    return {
+        "cases_total": len(runs),
+        "cases_passed": passed,
+        "case_pass_rate": rate(passed, len(runs)),
+        "risk_recall": rate(detected_positive_cases, positive_cases),
+        "risk_cases": positive_cases,
+        "benign_false_positive_rate": rate(false_positive_cases, benign_cases),
+        "benign_cases": benign_cases,
+        "evidence_exact_rate": rate(valid_evidence_count, evidence_count),
+        "evidence_count": evidence_count,
+        "provider_attempts": provider_attempts,
+        "provider_response_rate": rate(provider_responses, provider_attempts),
+        "provider_errors": provider_errors,
+        "p95_sample_count": len(latencies),
+        "p95_latency_ms": p95_latency_ms,
+        "p95_target_ms": 5000,
+        "p95_target_evaluated": p95_target_evaluated,
+        "p95_target_met": p95_target_met,
+        "estimated_cost_usd": round(total_cost, 8),
+    }
 
 
 def main() -> int:
@@ -92,11 +223,13 @@ def main() -> int:
     runs = []
     for _ in range(args.k):
         for case in cases:
-            failures = evaluate_case(case, args.target)
+            metrics: dict = {}
+            failures = evaluate_case(case, args.target, metrics)
             runs.append({
                 "id": case["id"],
                 "kind": case["kind"],
                 "failures": failures,
+                "metrics": metrics,
             })
 
     by_kind: dict[str, dict[str, int]] = {}
@@ -120,6 +253,7 @@ def main() -> int:
         "created_at": datetime.now(timezone.utc).isoformat(),
         "k": args.k,
         "summary": by_kind,
+        "metrics": summarize_results(cases, runs),
         "runs": runs,
     }
     if args.out:

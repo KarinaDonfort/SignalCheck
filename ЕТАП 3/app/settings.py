@@ -18,6 +18,8 @@ class Settings:
     llm_api_key: str = field(default="", repr=False)
     llm_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai/"
     llm_timeout_s: float = 5.0
+    llm_input_price_per_million: float = 0.75
+    llm_output_price_per_million: float = 3.75
     db_path: str = "state/signalcheck.sqlite3"
     log_file: str | None = "logs/signalcheck.log"
     app_version: str = "dev"
@@ -63,6 +65,8 @@ class Settings:
             max_tokens = int(source.get("PROMPT_MAX_TOKENS", "800"))
             budget_daily_usd = float(source.get("BUDGET_DAILY_USD", "1"))
             budget_max_calls = int(source.get("BUDGET_MAX_CALLS", "100"))
+            input_price = float(source.get("LLM_INPUT_PRICE_PER_MILLION", "0.75"))
+            output_price = float(source.get("LLM_OUTPUT_PRICE_PER_MILLION", "3.75"))
         except ValueError as error:
             raise SettingsError("Перевірте числові значення конфігурації") from error
 
@@ -78,6 +82,8 @@ class Settings:
             raise SettingsError("PROMPT_MAX_TOKENS має бути більшим за 0")
         if budget_daily_usd < 0 or budget_max_calls < 0:
             raise SettingsError("Ліміти бюджету не можуть бути від'ємними")
+        if input_price < 0 or output_price < 0:
+            raise SettingsError("Ціни токенів не можуть бути від'ємними")
 
         failure_kind = source.get("MOCK_FAILURE_KIND", "unavailable").strip().lower()
         allowed_failures = {
@@ -107,6 +113,8 @@ class Settings:
                 "https://generativelanguage.googleapis.com/v1beta/openai/",
             ).strip(),
             llm_timeout_s=timeout_s,
+            llm_input_price_per_million=input_price,
+            llm_output_price_per_million=output_price,
             db_path=db_path,
             log_file=source.get("LOG_FILE", "logs/signalcheck.log").strip() or None,
             app_version=configured_version or _git_version(),

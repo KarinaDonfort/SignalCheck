@@ -7,24 +7,58 @@
   <style>
     :root {
       color-scheme: light;
-      --ink: #171717;
-      --muted: #716e6b;
-      --paper: #f5f3f0;
+      --ink: #202744;
+      --muted: #707994;
+      --paper: #f4f6fb;
       --card: #fff;
-      --line: #e5e1dc;
-      --red: #ef4b3f;
-      --red-dark: #b9312b;
-      --rose: #fff0ed;
-      --amber: #f2b84b;
-      --green: #2f805c;
-      --green-bg: #eaf5ee;
-      --shadow: 0 18px 55px rgba(34, 29, 25, .08);
+      --line: #e4e8f1;
+      --red: #655cf6;
+      --red-dark: #4b43cf;
+      --rose: #f0efff;
+      --amber: #d99729;
+      --green: #16866b;
+      --green-bg: #e8f7f1;
+      --shadow: 0 16px 42px rgba(34, 43, 82, .075);
+      --surface-alt: #fafbfe;
+      --surface-soft: #f5f7ff;
+      --sample-hover: #f7f6ff;
+      --quote-bg: #f7f5f2;
+      --result-top: linear-gradient(110deg, #fff, #fbfbff);
+      --risk-high-bg: #fff0f2;
+      --risk-high-ink: #b64156;
+      --risk-medium-bg: #fff6e3;
+      --risk-medium-ink: #8c6114;
+      --error-bg: #fff0f2;
+      --error-ink: #9a3e48;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #edf0ff;
+      --muted: #a4adc7;
+      --paper: #111629;
+      --card: #1c2338;
+      --line: #343c56;
+      --rose: #29264b;
+      --green-bg: #173a32;
+      --shadow: 0 18px 48px rgba(0, 0, 0, .24);
+      --surface-alt: #171e32;
+      --surface-soft: #202943;
+      --sample-hover: #29294e;
+      --quote-bg: #171e32;
+      --result-top: linear-gradient(110deg, #1c2338, #202640);
+      --risk-high-bg: #3b2637;
+      --risk-high-ink: #ffb8c5;
+      --risk-medium-bg: #3b3220;
+      --risk-medium-ink: #f0ca77;
+      --error-bg: #3b2637;
+      --error-ink: #ffb8c5;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       background:
-        radial-gradient(ellipse at 87% 2%, rgba(239,75,63,.09), transparent 28rem),
+        radial-gradient(ellipse at 92% 6%, rgba(111,101,255,.09), transparent 30rem),
+        radial-gradient(ellipse at 4% 58%, rgba(88,207,174,.07), transparent 24rem),
         var(--paper);
       color: var(--ink);
       font: 16px/1.5 Inter, "Segoe UI", Arial, sans-serif;
@@ -32,100 +66,155 @@
     }
     button, textarea { font: inherit; }
     button { cursor: pointer; }
-    .page { max-width: 1180px; margin: 0 auto; padding: 0 30px 60px; }
+    .page { max-width: 1220px; margin: 0 auto; padding: 0 30px 60px; }
     .topbar {
       height: 82px; display: flex; justify-content: space-between;
       align-items: center; border-bottom: 1px solid var(--line);
     }
-    .brand { display: flex; align-items: center; gap: 11px; font-size: 21px; font-weight: 900; letter-spacing: -.8px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 21px; font-weight: 900; letter-spacing: -.8px; color: var(--ink); }
     .brand-mark {
       width: 38px; height: 38px; display: grid; place-items: center;
-      border-radius: 12px; background: var(--red); color: white; font-size: 21px;
-      transform: rotate(-5deg);
+      border-radius: 13px; background: linear-gradient(145deg, #7770ff, #5149dc);
+      color: white; font-size: 21px; box-shadow: 0 7px 15px rgba(91,83,225,.24);
     }
-    .brand-mark span { transform: rotate(5deg); }
-    .top-note { color: var(--muted); font-size: 13px; font-weight: 650; }
+    .brand-mark span { transform: translateY(-1px); }
+    .top-note {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px;
+      background: var(--card); color: var(--muted); font-size: 12px; font-weight: 750;
+    }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; }
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: 7px; min-height: 38px;
+      padding: 7px 11px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--card); color: var(--ink); font-size: 12px; font-weight: 800;
+      transition: background-color .18s, border-color .18s, transform .18s;
+    }
+    .theme-toggle:hover { border-color: #aaa5ff; background: var(--sample-hover); transform: translateY(-1px); }
+    .theme-icon { color: var(--red); font-size: 16px; line-height: 1; }
+    .top-note:before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%;
+      background: #27a985; box-shadow: 0 0 0 4px #e4f7ef;
+    }
     .hero {
-      display: grid; grid-template-columns: 1fr 240px; gap: 30px;
-      align-items: center; padding: 54px 0 42px;
+      display: grid; grid-template-columns: 1fr 300px; gap: 30px;
+      align-items: center; min-height: 286px; margin: 30px 0 24px; padding: 38px 48px;
+      overflow: hidden; position: relative; border-radius: 28px;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(157,150,255,.32), transparent 17rem),
+        linear-gradient(118deg, #20264d 0%, #302e68 58%, #454092 100%);
+      box-shadow: 0 20px 46px rgba(43,43,105,.17);
     }
     .kicker {
-      display: inline-flex; gap: 8px; align-items: center; color: var(--red-dark);
-      font-size: 12px; text-transform: uppercase; letter-spacing: 1.4px; font-weight: 900;
+      display: inline-flex; gap: 9px; align-items: center; color: #a7f2d8;
+      font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 900;
     }
-    .kicker i { width: 7px; height: 7px; background: var(--red); border-radius: 50%; }
-    h1 { max-width: 700px; margin: 13px 0 14px; font-size: clamp(42px, 6vw, 72px); letter-spacing: -4px; line-height: .96; }
-    h1 em { color: var(--red); font-style: normal; }
-    .hero p { max-width: 590px; margin: 0; color: var(--muted); font-size: 17px; }
+    .kicker i { width: 7px; height: 7px; background: #67dfbb; border-radius: 50%; box-shadow: 0 0 0 4px rgba(103,223,187,.13); }
+    h1 { max-width: 700px; margin: 15px 0 14px; color: white; font-size: clamp(39px, 5.3vw, 66px); letter-spacing: -3.8px; line-height: .99; }
+    h1 em { color: #9af0d2; font-style: normal; }
+    .hero p { max-width: 590px; margin: 0; color: #d5d9ee; font-size: 16px; }
     .hero-art {
-      width: 205px; height: 205px; justify-self: center; position: relative;
+      width: 220px; height: 220px; justify-self: center; position: relative;
       display: grid; place-items: center; border-radius: 50%;
-      background: #ffe1dc; transform: rotate(-8deg);
+      background: radial-gradient(circle, rgba(184,178,255,.24), rgba(185,180,255,.04) 68%);
     }
     .hero-art:before, .hero-art:after {
-      content: ""; position: absolute; border: 1.5px solid rgba(185,49,43,.18);
+      content: ""; position: absolute; border: 1px solid rgba(223,222,255,.2);
       border-radius: 50%; inset: 18px;
     }
     .hero-art:after { inset: -10px; border-style: dashed; }
     .shield {
-      width: 105px; height: 120px; color: white; background: var(--red);
+      width: 104px; height: 118px; color: #173d48;
+      background: linear-gradient(150deg, #a5f2d8, #54d3b1);
       clip-path: polygon(50% 0, 94% 16%, 88% 66%, 50% 100%, 12% 66%, 6% 16%);
-      display: grid; place-items: center; font-size: 45px; font-weight: 900;
-      filter: drop-shadow(0 10px 12px rgba(185,49,43,.22));
+      display: grid; place-items: center; padding-bottom: 8px; font-size: 45px; font-weight: 900;
+      filter: drop-shadow(0 12px 18px rgba(15,18,51,.34));
     }
+    .hero-stamp {
+      position: absolute; right: 0; bottom: 20px; padding: 9px 13px;
+      border: 1px solid rgba(255,255,255,.18); border-radius: 13px;
+      background: rgba(26,30,72,.72); color: #eff0ff; font-size: 11px; font-weight: 750;
+      box-shadow: 0 12px 24px rgba(15,17,50,.2);
+    }
+    .hero-stamp span { display: block; color: #a7f2d8; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; }
     .main-grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(320px, .96fr); gap: 20px; align-items: start; }
     .panel {
       background: var(--card); border: 1px solid var(--line);
       border-radius: 22px; box-shadow: var(--shadow);
     }
-    .form-panel { padding: 25px; }
+    .form-panel { padding: 27px; }
     .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
-    .panel-head h2, .result-title h2 { margin: 0; font-size: 21px; letter-spacing: -.5px; }
+    .panel-head h2, .result-title h2 { margin: 0; color: var(--ink); font-size: 20px; letter-spacing: -.55px; }
     .panel-head p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .panel-tools { display: flex; align-items: center; gap: 8px; }
+    .clear-button {
+      padding: 5px 8px; border: 0; border-radius: 8px;
+      background: transparent; color: var(--muted); font-size: 11px; font-weight: 750;
+    }
+    .clear-button:hover:not(:disabled) { background: var(--rose); color: var(--red-dark); }
+    .clear-button:disabled { opacity: .45; cursor: default; }
     .count {
       color: var(--muted); border: 1px solid var(--line); border-radius: 20px;
-      padding: 5px 9px; white-space: nowrap; font-size: 11px; font-weight: 800;
+      padding: 5px 9px; white-space: nowrap; font-size: 11px; font-weight: 800; background: var(--surface-alt);
     }
     textarea {
       width: 100%; min-height: 238px; margin-top: 21px; padding: 16px;
-      border: 1px solid #ded9d3; border-radius: 14px; outline: 0;
-      resize: vertical; color: var(--ink); background: #fcfbfa; line-height: 1.65;
+      border: 1px solid var(--line); border-radius: 15px; outline: 0;
+      resize: vertical; color: var(--ink); background: var(--surface-alt); line-height: 1.65;
       transition: border-color .2s, box-shadow .2s;
     }
-    textarea:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(239,75,63,.11); }
-    textarea::placeholder { color: #a4a09a; }
+    textarea:focus { border-color: #817aff; box-shadow: 0 0 0 4px rgba(101,92,246,.11); background: var(--card); }
+    textarea::placeholder { color: var(--muted); }
     .sample-label { margin: 16px 0 9px; color: var(--muted); font-size: 11px; font-weight: 850; text-transform: uppercase; letter-spacing: .8px; }
     .samples { display: flex; flex-wrap: wrap; gap: 8px; }
     .sample-button {
       border: 1px solid var(--line); border-radius: 18px; padding: 7px 11px;
-      background: white; color: #514d49; font-size: 12px; font-weight: 750;
+      background: var(--card); color: var(--ink); font-size: 12px; font-weight: 750;
       transition: .18s ease;
     }
-    .sample-button:hover { border-color: var(--red); color: var(--red-dark); }
+    .sample-button:hover { border-color: #aaa5ff; background: var(--sample-hover); color: var(--red-dark); transform: translateY(-1px); }
     .actions { margin-top: 20px; display: flex; align-items: center; gap: 13px; }
     .analyze-button {
       display: inline-flex; gap: 9px; align-items: center; justify-content: center;
-      border: 0; border-radius: 12px; padding: 13px 18px;
-      background: var(--ink); color: white; font-weight: 850;
-      transition: transform .18s, background .18s;
+      border: 0; border-radius: 13px; padding: 13px 19px;
+      background: linear-gradient(135deg, #756dff, #554be0);
+      box-shadow: 0 9px 19px rgba(86,76,221,.22);
+      color: white; font-weight: 850; letter-spacing: .1px;
+      transition: transform .18s, box-shadow .18s, filter .18s;
     }
-    .analyze-button:hover { background: var(--red-dark); transform: translateY(-1px); }
+    .analyze-button:hover { filter: saturate(1.12); transform: translateY(-1px); box-shadow: 0 12px 23px rgba(86,76,221,.28); }
     .analyze-button:disabled { opacity: .55; cursor: wait; transform: none; }
     .hint { color: var(--muted); font-size: 11px; }
+    .privacy-note {
+      display: flex; gap: 11px; align-items: flex-start; margin-top: 15px;
+      padding: 12px 13px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--surface-soft); color: var(--muted); font-size: 12px; line-height: 1.5;
+    }
+    .privacy-note-icon {
+      flex: 0 0 21px; width: 21px; height: 21px; display: grid; place-items: center;
+      border-radius: 7px; background: var(--rose); color: var(--red-dark); font-size: 12px; font-weight: 900;
+    }
+    .privacy-note strong { color: var(--ink); }
     .result-panel { min-height: 420px; overflow: hidden; }
-    .result-top { padding: 23px 24px; border-bottom: 1px solid var(--line); }
+    .result-top { padding: 23px 24px; border-bottom: 1px solid var(--line); background: var(--result-top); }
     .result-title { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #bdb8b1; }
     .status-dot.busy { background: var(--amber); box-shadow: 0 0 0 5px #f2b84b26; animation: blink .7s infinite alternate; }
     @keyframes blink { to { opacity: .4; } }
     .result-content { padding: 24px; }
     .empty-state { min-height: 300px; display: grid; place-items: center; text-align: center; color: var(--muted); }
-    .empty-icon { width: 62px; height: 62px; margin: 0 auto 13px; border-radius: 20px; background: #f2efeb; display: grid; place-items: center; color: #a29c95; font-size: 27px; }
-    .empty-state strong { display: block; color: #4a4642; font-size: 15px; }
+    .empty-icon { width: 62px; height: 62px; margin: 0 auto 13px; border-radius: 20px; background: var(--rose); display: grid; place-items: center; color: var(--red); font-size: 27px; }
+    .empty-state strong { display: block; color: var(--ink); font-size: 15px; }
     .empty-state p { max-width: 255px; margin: 5px auto 0; font-size: 12px; }
+    .loading-state { min-height: 300px; display: grid; align-content: center; justify-items: center; gap: 10px; text-align: center; color: var(--muted); }
+    .loading-spinner { width: 34px; height: 34px; border: 3px solid var(--rose); border-top-color: var(--red); border-radius: 50%; animation: spin .8s linear infinite; }
+    .loading-state strong { color: var(--ink); font-size: 14px; }
+    .loading-state p { max-width: 270px; margin: -4px 0 0; font-size: 12px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .loading-spinner { animation: none; } }
     .risk-card { display: flex; align-items: center; gap: 14px; border-radius: 15px; padding: 15px; }
-    .risk-card.high { background: var(--rose); color: var(--red-dark); }
-    .risk-card.medium { background: #fff6e3; color: #8c6114; }
+    .risk-card.high { background: var(--risk-high-bg); color: var(--risk-high-ink); }
+    .risk-card.medium { background: var(--risk-medium-bg); color: var(--risk-medium-ink); }
     .risk-card.low { background: var(--green-bg); color: var(--green); }
     .risk-score {
       flex: 0 0 51px; width: 51px; height: 51px; display: grid; place-items: center;
@@ -136,34 +225,45 @@
     .section-label { margin: 23px 0 10px; font-size: 11px; color: var(--muted); font-weight: 900; text-transform: uppercase; letter-spacing: .9px; }
     .indicator {
       padding: 12px 13px; border: 1px solid var(--line); border-radius: 13px;
-      margin-top: 8px; background: #fff;
+      margin-top: 8px;       background: var(--card);
     }
     .indicator-head { display: flex; gap: 9px; align-items: center; font-size: 13px; font-weight: 850; }
     .indicator-mark { width: 23px; height: 23px; display: grid; place-items: center; border-radius: 7px; background: var(--rose); color: var(--red-dark); font-size: 12px; }
     blockquote {
-      margin: 9px 0 0; padding: 8px 10px; background: #f7f5f2;
-      border-left: 2px solid var(--red); border-radius: 0 8px 8px 0;
-      color: #615a54; font-size: 12px; overflow-wrap: anywhere;
+      margin: 9px 0 0; padding: 8px 10px; background: var(--quote-bg);
+      border-left: 2px solid #7168f3; border-radius: 0 8px 8px 0;
+      color: var(--muted); font-size: 12px; overflow-wrap: anywhere;
     }
     .steps { display: grid; gap: 9px; padding: 0; margin: 0; list-style: none; }
-    .steps li { display: flex; gap: 9px; color: #48443f; font-size: 13px; }
+    .steps li { display: flex; gap: 9px; color: var(--ink); font-size: 13px; }
     .steps li:before { content: "✓"; flex: 0 0 19px; width: 19px; height: 19px; display: grid; place-items: center; border-radius: 50%; background: var(--green-bg); color: var(--green); font-size: 11px; font-weight: 900; }
     .disclaimer { margin: 20px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
-    .error-message { padding: 13px; color: var(--red-dark); background: var(--rose); border-radius: 12px; font-size: 13px; }
+    .error-message { padding: 13px; color: var(--error-ink); background: var(--error-bg); border-radius: 12px; font-size: 13px; }
+    .analysis-source {
+      margin-bottom: 16px; padding: 10px 12px; border: 1px solid var(--line);
+      border-radius: 11px; background: var(--surface-soft); color: var(--muted);
+      font-size: 12px; font-weight: 700;
+    }
+    .analysis-source.warning { border-color: #e7b5bd; background: var(--error-bg); color: var(--error-ink); }
+    .analysis-source.success { border-color: #a8dcca; background: var(--green-bg); color: var(--green); }
     .footnote { margin-top: 19px; color: var(--muted); text-align: center; font-size: 11px; }
-    @media (max-width: 850px) {
-      .hero { grid-template-columns: 1fr 170px; }
-      .hero-art { width: 155px; height: 155px; }
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr 190px; padding: 34px 32px; }
+      .hero-art { width: 170px; height: 170px; }
       .shield { width: 80px; height: 93px; font-size: 36px; }
+      .hero-stamp { right: -3px; bottom: 8px; }
       .main-grid { grid-template-columns: 1fr; }
       .result-panel { min-height: 300px; }
     }
     @media (max-width: 560px) {
       .page { padding: 0 16px 35px; }
       .topbar { height: 68px; }
-      .top-note { font-size: 11px; }
-      .hero { display: block; padding: 38px 0 28px; }
-      h1 { letter-spacing: -2.6px; }
+      .top-note { padding: 7px 10px; font-size: 10px; }
+      .theme-toggle { width: 38px; min-width: 38px; justify-content: center; padding: 7px; }
+      .theme-label { display: none; }
+      .topbar-actions { gap: 7px; }
+      .hero { display: block; min-height: 0; margin: 20px 0 18px; padding: 29px 24px; border-radius: 22px; }
+      h1 { font-size: clamp(38px, 10vw, 52px); letter-spacing: -2.6px; }
       .hero p { font-size: 15px; }
       .hero-art { display: none; }
       .form-panel { padding: 18px; }
@@ -178,7 +278,13 @@
   <div class="page">
     <header class="topbar">
       <div class="brand"><div class="brand-mark"><span>!</span></div> SignalCheck</div>
-      <div class="top-note">Перевіряй уважно. Вирішуй самостійно.</div>
+      <div class="topbar-actions">
+        <div class="top-note">Аналіз від Gemini · рішення за тобою</div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Увімкнути темну тему" aria-pressed="false">
+          <span class="theme-icon" id="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-label" id="theme-label">Темна тема</span>
+        </button>
+      </div>
     </header>
 
     <section class="hero">
@@ -187,7 +293,10 @@
         <h1>Перш ніж натиснути — <em>перевір.</em></h1>
         <p>Встав підозріле SMS або оголошення. SignalCheck знайде фрази, на які варто звернути увагу, і пояснить, що можна перевірити.</p>
       </div>
-      <div class="hero-art" aria-hidden="true"><div class="shield">!</div></div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="shield">✓</div>
+        <div class="hero-stamp"><span>Твій контроль</span>Жодних дій автоматично</div>
+      </div>
     </section>
 
     <main class="main-grid">
@@ -195,11 +304,18 @@
         <div class="panel-head">
           <div>
             <h2>Текст повідомлення</h2>
-            <p>Не вставляй паролі, коди чи повні дані картки.</p>
+            <p>Не додавай справжні паролі, коди чи дані картки.</p>
           </div>
-          <span class="count" id="counter">0 / 5 000</span>
+          <div class="panel-tools">
+            <button type="button" class="clear-button" id="clear-message" disabled>Очистити</button>
+            <span class="count" id="counter">0 / 5 000</span>
+          </div>
         </div>
         <textarea id="message" maxlength="5000" placeholder="Наприклад: «Терміново! Ваш акаунт заблоковано. Щоб відновити доступ, надішліть код із SMS…»"></textarea>
+        <div class="privacy-note">
+          <span class="privacy-note-icon" aria-hidden="true">i</span>
+          <span><strong>Зверни увагу:</strong> текст передається до Google Gemini для аналізу. Застосунок не зберігає його, але не вставляй приватні дані.</span>
+        </div>
         <div class="sample-label">Спробуй приклад</div>
         <div class="samples">
           <button type="button" class="sample-button" data-sample="risky">Підозріле SMS</button>
@@ -210,7 +326,7 @@
           <button type="button" class="analyze-button" id="analyze">
             <span>Перевірити текст</span><span aria-hidden="true">→</span>
           </button>
-          <span class="hint">Текст не зберігається. Посилання не відкриваються.</span>
+          <span class="hint">Посилання не відкриваються автоматично.</span>
         </div>
       </section>
 
@@ -241,6 +357,13 @@
     const button = document.getElementById("analyze");
     const result = document.getElementById("result");
     const statusDot = document.getElementById("status-dot");
+    const clearButton = document.getElementById("clear-message");
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeLabel = document.getElementById("theme-label");
+    const themePreference = window.matchMedia("(prefers-color-scheme: dark)");
+    let selectedTheme = localStorage.getItem("signalcheck-theme");
+    if (selectedTheme !== "light" && selectedTheme !== "dark") selectedTheme = null;
 
     const examples = {
       risky: "Терміново! Ваш акаунт заблоковано. Щоб відновити доступ, надішліть одноразовий код із SMS.",
@@ -255,8 +378,12 @@
       return node;
     }
 
-    function render(data) {
+    function render(data, sourceMessage, sourceClass = "") {
       result.replaceChildren();
+
+      const source = element("div", `analysis-source ${sourceClass}`, sourceMessage);
+      source.setAttribute("role", sourceClass === "warning" ? "alert" : "status");
+      result.append(source);
 
       const risk = element("div", `risk-card ${data.risk_level}`);
       risk.append(element("div", "risk-score", String(data.score)));
@@ -292,8 +419,75 @@
       result.replaceChildren(element("div", "error-message", message));
     }
 
+    function showEmptyState() {
+      const empty = element("div", "empty-state");
+      const content = element("div");
+      content.append(element("div", "empty-icon", "⌕"));
+      content.append(element("strong", "", "Тут з'явиться аналіз"));
+      content.append(element("p", "", "Додай текст і натисни «Перевірити». Ми покажемо конкретні фрази, а не просто вердикт."));
+      empty.append(content);
+      result.replaceChildren(empty);
+      statusDot.classList.remove("busy");
+      statusDot.setAttribute("aria-label", "Очікує текст");
+    }
+
+    function showLoadingState() {
+      const loading = element("div", "loading-state");
+      const spinner = element("div", "loading-spinner");
+      spinner.setAttribute("aria-hidden", "true");
+      loading.append(
+        spinner,
+        element("strong", "", "Аналізуємо повідомлення"),
+        element("p", "", "Відповідь Gemini може зайняти певний час. Не натискай кнопку повторно.")
+      );
+      result.replaceChildren(loading);
+    }
+
+    async function requestAnalysis(endpoint, text) {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({text})
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        const message = data.error && data.error.message;
+        throw new Error(message || `Запит не виконано (${response.status}).`);
+      }
+      return data;
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      const dark = theme === "dark";
+      themeToggle.setAttribute("aria-pressed", String(dark));
+      themeToggle.setAttribute("aria-label", dark ? "Увімкнути світлу тему" : "Увімкнути темну тему");
+      themeIcon.textContent = dark ? "☀" : "☾";
+      themeLabel.textContent = dark ? "Світла тема" : "Темна тема";
+    }
+
+    applyTheme(selectedTheme || (themePreference.matches ? "dark" : "light"));
+
+    themeToggle.addEventListener("click", () => {
+      selectedTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      localStorage.setItem("signalcheck-theme", selectedTheme);
+      applyTheme(selectedTheme);
+    });
+
+    themePreference.addEventListener("change", event => {
+      if (!selectedTheme) applyTheme(event.matches ? "dark" : "light");
+    });
+
     textarea.addEventListener("input", () => {
       counter.textContent = `${textarea.value.length.toLocaleString("uk-UA")} / 5 000`;
+      clearButton.disabled = textarea.value.length === 0;
+    });
+
+    clearButton.addEventListener("click", () => {
+      textarea.value = "";
+      textarea.dispatchEvent(new Event("input"));
+      showEmptyState();
+      textarea.focus();
     });
 
     document.querySelectorAll("[data-sample]").forEach(sampleButton => {
@@ -305,28 +499,59 @@
     });
 
     button.addEventListener("click", async () => {
+      const text = textarea.value.trim();
+      if (text.length < 12) {
+        showError("Встав повідомлення довжиною щонайменше 12 символів.");
+        statusDot.setAttribute("aria-label", "Перевір текст");
+        return;
+      }
+
       button.disabled = true;
+      textarea.disabled = true;
+      clearButton.disabled = true;
+      const sampleButtons = [...document.querySelectorAll("[data-sample]")];
+      sampleButtons.forEach(sampleButton => { sampleButton.disabled = true; });
       statusDot.classList.add("busy");
-      statusDot.setAttribute("aria-label", "Перевіряємо");
-      result.replaceChildren(element("div", "empty-state", "Перевіряємо текст..."));
+      statusDot.setAttribute("aria-label", "Провайдер аналізує повідомлення");
+      showLoadingState();
+      let baselineData = null;
       try {
-        const response = await fetch("/api/analyze", {
-          method: "POST",
-          headers: {"Content-Type": "application/json"},
-          body: JSON.stringify({text: textarea.value})
-        });
-        const data = await response.json();
-        if (!response.ok) {
-          const message = data.error && data.error.message;
-          throw new Error(message || "Перевір текст і спробуй ще раз.");
-        }
-        render(data);
+        baselineData = await requestAnalysis("/api/analyze/baseline", text);
+        render(
+          baselineData,
+          "Попередній аналіз локальних правил. Обраний провайдер перевіряє повідомлення."
+        );
+        statusDot.setAttribute("aria-label", "Показано попередній аналіз; очікуємо відповідь провайдера");
+      } catch (error) {
+        showError(
+          `Не вдалося отримати попередній аналіз: ${error.message || "помилка сервера"}. Обраний провайдер усе ще спробує перевірити текст.`
+        );
+      }
+
+      try {
+        const data = await requestAnalysis("/api/analyze", text);
+        render(
+          data,
+          "Відповідь обраного провайдера, узгоджена з локальними правилами.",
+          "success"
+        );
         statusDot.setAttribute("aria-label", "Перевірку завершено");
       } catch (error) {
-        showError(error.message || "Не вдалося перевірити текст. Спробуй ще раз.");
+        if (baselineData) {
+          render(
+            baselineData,
+            `Провайдер не відповів: ${error.message || "помилка провайдера"}. Нижче — лише попередній локальний аналіз.`,
+            "warning"
+          );
+        } else {
+          showError(error.message || "Не вдалося перевірити текст. Спробуй ще раз.");
+        }
         statusDot.setAttribute("aria-label", "Помилка перевірки");
       } finally {
         button.disabled = false;
+        textarea.disabled = false;
+        clearButton.disabled = textarea.value.length === 0;
+        sampleButtons.forEach(sampleButton => { sampleButton.disabled = false; });
         statusDot.classList.remove("busy");
       }
     });

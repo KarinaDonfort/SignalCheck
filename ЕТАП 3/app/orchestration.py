@@ -1,5 +1,6 @@
 from pydantic import ValidationError
 
+from app.baseline import reconcile_analysis
 from app.gateway import LLMGateway
 from app.models import AnalysisResponse, StructuredAnalysis
 from app.providers.base import ProviderError
@@ -40,7 +41,7 @@ class AnalysisOrchestrator:
                         retryable=False,
                         status_code=502,
                     )
-                structured = candidate
+                structured = reconcile_analysis(text, candidate)
                 break
             except ValidationError as error:
                 retry_reason = "Не вдалося перевірити структуру відповіді"
@@ -89,8 +90,4 @@ class AnalysisOrchestrator:
             return "Для insufficient_data=true потрібно перелічити missing_data"
         if not structured.insufficient_data and structured.missing_data:
             return "missing_data має бути порожнім, коли insufficient_data=false"
-        if structured.risk_level == "high" and structured.score < 60:
-            return "Рівень high має узгоджуватись із score не нижче 60"
-        if structured.risk_level == "low" and structured.indicators:
-            return "Рівень low не може містити indicators"
         return ""

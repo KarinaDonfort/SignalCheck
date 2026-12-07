@@ -262,6 +262,21 @@ def create_app(
             request_id=request.state.request_id,
         )
 
+    @application.post(
+        "/api/analyze/baseline",
+        response_model=AnalysisResponse,
+        responses={422: {"model": ErrorEnvelope}},
+    )
+    def api_analyze_baseline(
+        request: Request,
+        payload: AnalysisInput,
+    ) -> AnalysisResponse:
+        result = analyze_text(payload.text)
+        return AnalysisResponse(
+            **result.model_dump(),
+            request_id=request.state.request_id,
+        )
+
     return application
 
 

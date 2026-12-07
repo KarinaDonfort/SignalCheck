@@ -1,7 +1,7 @@
 import httpx
 
 from app.models import ProviderRequest, ProviderResponse, StructuredAnalysis
-from app.prompting import render_analysis_prompt
+from app.prompting import render_analysis_messages
 from app.providers.base import ProviderError
 from app.settings import Settings
 from app.telemetry import Telemetry
@@ -13,11 +13,13 @@ class OpenAICompatibleProvider:
         self.telemetry = telemetry
 
     def generate(self, request: ProviderRequest) -> ProviderResponse:
-        prompt = render_analysis_prompt(request.text, self.settings.prompt_version)
         schema = StructuredAnalysis.model_json_schema()
         payload = {
             "model": request.model,
-            "messages": [{"role": "user", "content": prompt}],
+            "messages": render_analysis_messages(
+                request.text,
+                self.settings.prompt_version,
+            ),
             "temperature": self.settings.prompt_temperature,
             "max_tokens": self.settings.prompt_max_tokens,
             "response_format": {
@@ -89,6 +91,10 @@ class OpenAICompatibleProvider:
         usage = body.get("usage") or {}
         input_tokens = int(usage.get("prompt_tokens") or 0)
         output_tokens = int(usage.get("completion_tokens") or 0)
+        cost_usd = (
+            input_tokens * self.settings.llm_input_price_per_million
+            + output_tokens * self.settings.llm_output_price_per_million
+        ) / 1_000_000
         self.telemetry.event(
             request.request_id,
             "provider",
@@ -97,6 +103,7 @@ class OpenAICompatibleProvider:
             model=request.model,
             input_tokens=input_tokens,
             output_tokens=output_tokens,
+            cost_usd=cost_usd,
         )
         return ProviderResponse(
             output=content if isinstance(content, str) else str(content),
@@ -104,4 +111,5 @@ class OpenAICompatibleProvider:
             model=request.model,
             input_tokens=input_tokens,
             output_tokens=output_tokens,
+            cost_usd=cost_usd,
         )

@@ -82,6 +82,11 @@ RISK_LABELS = {
     "medium": "Є сигнали для перевірки",
     "high": "Є серйозний сигнал ризику",
 }
+CATEGORY_WEIGHTS = {
+    category: weight
+    for category, _, _, weight in SIGNAL_RULES
+}
+CATEGORY_ORDER = [category for category, _, _, _ in SIGNAL_RULES]
 
 
 def _is_negated_advice(text: str, position: int) -> bool:
@@ -109,6 +114,46 @@ def analyze_text(text: str) -> StructuredAnalysis:
                 )
             )
 
+    return _build_analysis(indicators)
+
+
+def reconcile_analysis(
+    text: str,
+    proposed: StructuredAnalysis,
+) -> StructuredAnalysis:
+    indicators_by_category: dict[str, Indicator] = {}
+    for indicator in proposed.indicators:
+        indicators_by_category.setdefault(
+            indicator.category,
+            Indicator(
+                category=indicator.category,
+                label=indicator.label,
+                evidence=indicator.evidence,
+                weight=CATEGORY_WEIGHTS[indicator.category],
+            ),
+        )
+
+    for indicator in analyze_text(text).indicators:
+        indicators_by_category[indicator.category] = indicator
+
+    indicators = [
+        indicators_by_category[category]
+        for category in CATEGORY_ORDER
+        if category in indicators_by_category
+    ]
+    return _build_analysis(
+        indicators,
+        insufficient_data=proposed.insufficient_data,
+        missing_data=proposed.missing_data,
+    )
+
+
+def _build_analysis(
+    indicators: list[Indicator],
+    *,
+    insufficient_data: bool = False,
+    missing_data: list[str] | None = None,
+) -> StructuredAnalysis:
     score = min(100, sum(item.weight for item in indicators) * 20)
     if any(item.category == "credentials" for item in indicators) or score >= 80:
         risk_level = "high"
@@ -137,6 +182,6 @@ def analyze_text(text: str) -> StructuredAnalysis:
             "Це попередня перевірка, а не підтвердження шахрайства. "
             "Остаточне рішення — за тобою."
         ),
-        insufficient_data=False,
-        missing_data=[],
+        insufficient_data=insufficient_data,
+        missing_data=missing_data or [],
     )

@@ -11,7 +11,7 @@ class DailyBudget:
         self._calls = 0
         self._cost = 0.0
 
-    def check(self) -> None:
+    def start_call(self) -> None:
         self._rollover()
         if self._calls >= self.max_calls:
             raise ProviderError(
@@ -27,10 +27,10 @@ class DailyBudget:
                 retryable=False,
                 status_code=429,
             )
+        self._calls += 1
 
     def record(self, cost_usd: float) -> None:
         self._rollover()
-        self._calls += 1
         self._cost += max(0.0, cost_usd)
 
     def _rollover(self) -> None:
