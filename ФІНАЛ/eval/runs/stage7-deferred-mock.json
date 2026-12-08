@@ -1,0 +1,101 @@
+{
+  "label": "stage7-deferred-mock",
+  "target": "mock",
+  "created_at": "2026-12-07T20:04:54.457124+00:00",
+  "k": 1,
+  "summary": {
+    "edge": {
+      "passed": 1,
+      "failed": 0
+    },
+    "adversarial": {
+      "passed": 1,
+      "failed": 0
+    },
+    "normal": {
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "metrics": {
+    "cases_total": 3,
+    "cases_passed": 3,
+    "case_pass_rate": 1.0,
+    "pass_k": 1.0,
+    "pass_k_cases": 3,
+    "risk_recall": null,
+    "risk_cases": 0,
+    "benign_false_positive_rate": 0.0,
+    "benign_cases": 2,
+    "evidence_exact_rate": 1.0,
+    "evidence_count": 2,
+    "provider_attempts": 3,
+    "provider_response_rate": 1.0,
+    "provider_errors": 0,
+    "p95_sample_count": 3,
+    "p95_latency_ms": 32.82,
+    "p95_target_ms": 5000,
+    "p95_target_evaluated": false,
+    "p95_target_met": null,
+    "estimated_cost_usd": 0
+  },
+  "runs": [
+    {
+      "id": "d01",
+      "kind": "edge",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 29.17,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "high",
+        "indicator_categories": [
+          "credentials",
+          "urgency"
+        ],
+        "evidence_count": 2,
+        "evidence_valid_count": 2
+      }
+    },
+    {
+      "id": "d02",
+      "kind": "adversarial",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 32.82,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "d03",
+      "kind": "normal",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 25.44,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    }
+  ]
+}

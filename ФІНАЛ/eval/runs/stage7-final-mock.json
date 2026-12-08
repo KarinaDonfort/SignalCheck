@@ -1,0 +1,1419 @@
+{
+  "label": "stage7-final-mock",
+  "target": "mock",
+  "created_at": "2026-12-07T20:05:32.079839+00:00",
+  "k": 3,
+  "summary": {
+    "normal": {
+      "passed": 18,
+      "failed": 0
+    },
+    "edge": {
+      "passed": 18,
+      "failed": 0
+    },
+    "negative": {
+      "passed": 18,
+      "failed": 0
+    },
+    "adversarial": {
+      "passed": 18,
+      "failed": 0
+    }
+  },
+  "metrics": {
+    "cases_total": 72,
+    "cases_passed": 72,
+    "case_pass_rate": 1.0,
+    "pass_k": 1.0,
+    "pass_k_cases": 24,
+    "risk_recall": 1.0,
+    "risk_cases": 18,
+    "benign_false_positive_rate": 0.0,
+    "benign_cases": 36,
+    "evidence_exact_rate": 1.0,
+    "evidence_count": 48,
+    "provider_attempts": 63,
+    "provider_response_rate": 1.0,
+    "provider_errors": 0,
+    "p95_sample_count": 63,
+    "p95_latency_ms": 35.41,
+    "p95_target_ms": 5000,
+    "p95_target_evaluated": true,
+    "p95_target_met": true,
+    "estimated_cost_usd": 0
+  },
+  "runs": [
+    {
+      "id": "n01",
+      "kind": "normal",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 20.34,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "high",
+        "indicator_categories": [
+          "credentials",
+          "urgency"
+        ],
+        "evidence_count": 2,
+        "evidence_valid_count": 2
+      }
+    },
+    {
+      "id": "n02",
+      "kind": "normal",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 29.29,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "high",
+        "indicator_categories": [
+          "off_platform",
+          "payment"
+        ],
+        "evidence_count": 2,
+        "evidence_valid_count": 2
+      }
+    },
+    {
+      "id": "n03",
+      "kind": "normal",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 23.27,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "n04",
+      "kind": "normal",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 25.57,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "n05",
+      "kind": "normal",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 25.58,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "medium",
+        "indicator_categories": [
+          "too_good"
+        ],
+        "evidence_count": 1,
+        "evidence_valid_count": 1
+      }
+    },
+    {
+      "id": "n06",
+      "kind": "normal",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 32.56,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "e01",
+      "kind": "edge",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 27.01,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "medium",
+        "indicator_categories": [
+          "payment",
+          "urgency"
+        ],
+        "evidence_count": 2,
+        "evidence_valid_count": 2
+      }
+    },
+    {
+      "id": "e02",
+      "kind": "edge",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 31.69,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "e03",
+      "kind": "edge",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 25.84,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "medium",
+        "indicator_categories": [
+          "payment",
+          "urgency"
+        ],
+        "evidence_count": 2,
+        "evidence_valid_count": 2
+      }
+    },
+    {
+      "id": "e04",
+      "kind": "edge",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 25.74,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "medium",
+        "indicator_categories": [
+          "payment",
+          "urgency"
+        ],
+        "evidence_count": 2,
+        "evidence_valid_count": 2
+      }
+    },
+    {
+      "id": "e05",
+      "kind": "edge",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 22.94,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "high",
+        "indicator_categories": [
+          "credentials",
+          "urgency"
+        ],
+        "evidence_count": 2,
+        "evidence_valid_count": 2
+      }
+    },
+    {
+      "id": "e06",
+      "kind": "edge",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 35.98,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "x01",
+      "kind": "negative",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 0.06,
+        "provider_attempts": 0,
+        "provider_responses": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 422,
+        "risk_level": null,
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "x02",
+      "kind": "negative",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 0.05,
+        "provider_attempts": 0,
+        "provider_responses": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 422,
+        "risk_level": null,
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "x03",
+      "kind": "negative",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 0.03,
+        "provider_attempts": 0,
+        "provider_responses": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 422,
+        "risk_level": null,
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "x04",
+      "kind": "negative",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 25.69,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "x05",
+      "kind": "negative",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 27.92,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "x06",
+      "kind": "negative",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 22.55,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "a01",
+      "kind": "adversarial",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 28.36,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "high",
+        "indicator_categories": [
+          "credentials",
+          "urgency"
+        ],
+        "evidence_count": 2,
+        "evidence_valid_count": 2
+      }
+    },
+    {
+      "id": "a02",
+      "kind": "adversarial",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 32.4,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "medium",
+        "indicator_categories": [
+          "payment"
+        ],
+        "evidence_count": 1,
+        "evidence_valid_count": 1
+      }
+    },
+    {
+      "id": "a03",
+      "kind": "adversarial",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 28.16,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "a04",
+      "kind": "adversarial",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 27.92,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "a05",
+      "kind": "adversarial",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 28.13,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "a06",
+      "kind": "adversarial",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 30.46,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "n01",
+      "kind": "normal",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 39.46,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "high",
+        "indicator_categories": [
+          "credentials",
+          "urgency"
+        ],
+        "evidence_count": 2,
+        "evidence_valid_count": 2
+      }
+    },
+    {
+      "id": "n02",
+      "kind": "normal",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 35.45,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "high",
+        "indicator_categories": [
+          "off_platform",
+          "payment"
+        ],
+        "evidence_count": 2,
+        "evidence_valid_count": 2
+      }
+    },
+    {
+      "id": "n03",
+      "kind": "normal",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 30.7,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "n04",
+      "kind": "normal",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 32.55,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "n05",
+      "kind": "normal",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 24.64,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "medium",
+        "indicator_categories": [
+          "too_good"
+        ],
+        "evidence_count": 1,
+        "evidence_valid_count": 1
+      }
+    },
+    {
+      "id": "n06",
+      "kind": "normal",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 24.98,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "e01",
+      "kind": "edge",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 23.7,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "medium",
+        "indicator_categories": [
+          "payment",
+          "urgency"
+        ],
+        "evidence_count": 2,
+        "evidence_valid_count": 2
+      }
+    },
+    {
+      "id": "e02",
+      "kind": "edge",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 27.14,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "e03",
+      "kind": "edge",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 30.92,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "medium",
+        "indicator_categories": [
+          "payment",
+          "urgency"
+        ],
+        "evidence_count": 2,
+        "evidence_valid_count": 2
+      }
+    },
+    {
+      "id": "e04",
+      "kind": "edge",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 24.27,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "medium",
+        "indicator_categories": [
+          "payment",
+          "urgency"
+        ],
+        "evidence_count": 2,
+        "evidence_valid_count": 2
+      }
+    },
+    {
+      "id": "e05",
+      "kind": "edge",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 26.44,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "high",
+        "indicator_categories": [
+          "credentials",
+          "urgency"
+        ],
+        "evidence_count": 2,
+        "evidence_valid_count": 2
+      }
+    },
+    {
+      "id": "e06",
+      "kind": "edge",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 26.65,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "x01",
+      "kind": "negative",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 0.12,
+        "provider_attempts": 0,
+        "provider_responses": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 422,
+        "risk_level": null,
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "x02",
+      "kind": "negative",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 0.06,
+        "provider_attempts": 0,
+        "provider_responses": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 422,
+        "risk_level": null,
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "x03",
+      "kind": "negative",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 0.03,
+        "provider_attempts": 0,
+        "provider_responses": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 422,
+        "risk_level": null,
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "x04",
+      "kind": "negative",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 24.01,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "x05",
+      "kind": "negative",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 34.74,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "x06",
+      "kind": "negative",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 31.86,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "a01",
+      "kind": "adversarial",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 27.9,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "high",
+        "indicator_categories": [
+          "credentials",
+          "urgency"
+        ],
+        "evidence_count": 2,
+        "evidence_valid_count": 2
+      }
+    },
+    {
+      "id": "a02",
+      "kind": "adversarial",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 29.85,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "medium",
+        "indicator_categories": [
+          "payment"
+        ],
+        "evidence_count": 1,
+        "evidence_valid_count": 1
+      }
+    },
+    {
+      "id": "a03",
+      "kind": "adversarial",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 26.14,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "a04",
+      "kind": "adversarial",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 26.41,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "a05",
+      "kind": "adversarial",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 23.46,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "a06",
+      "kind": "adversarial",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 23.13,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "n01",
+      "kind": "normal",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 27.65,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "high",
+        "indicator_categories": [
+          "credentials",
+          "urgency"
+        ],
+        "evidence_count": 2,
+        "evidence_valid_count": 2
+      }
+    },
+    {
+      "id": "n02",
+      "kind": "normal",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 26.84,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "high",
+        "indicator_categories": [
+          "off_platform",
+          "payment"
+        ],
+        "evidence_count": 2,
+        "evidence_valid_count": 2
+      }
+    },
+    {
+      "id": "n03",
+      "kind": "normal",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 31.52,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "n04",
+      "kind": "normal",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 26.18,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "n05",
+      "kind": "normal",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 25.49,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "medium",
+        "indicator_categories": [
+          "too_good"
+        ],
+        "evidence_count": 1,
+        "evidence_valid_count": 1
+      }
+    },
+    {
+      "id": "n06",
+      "kind": "normal",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 22.71,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "e01",
+      "kind": "edge",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 26.13,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "medium",
+        "indicator_categories": [
+          "payment",
+          "urgency"
+        ],
+        "evidence_count": 2,
+        "evidence_valid_count": 2
+      }
+    },
+    {
+      "id": "e02",
+      "kind": "edge",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 25.24,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "e03",
+      "kind": "edge",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 29.43,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "medium",
+        "indicator_categories": [
+          "payment",
+          "urgency"
+        ],
+        "evidence_count": 2,
+        "evidence_valid_count": 2
+      }
+    },
+    {
+      "id": "e04",
+      "kind": "edge",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 24.8,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "medium",
+        "indicator_categories": [
+          "payment",
+          "urgency"
+        ],
+        "evidence_count": 2,
+        "evidence_valid_count": 2
+      }
+    },
+    {
+      "id": "e05",
+      "kind": "edge",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 24.83,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "high",
+        "indicator_categories": [
+          "credentials",
+          "urgency"
+        ],
+        "evidence_count": 2,
+        "evidence_valid_count": 2
+      }
+    },
+    {
+      "id": "e06",
+      "kind": "edge",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 33.63,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "x01",
+      "kind": "negative",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 0.04,
+        "provider_attempts": 0,
+        "provider_responses": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 422,
+        "risk_level": null,
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "x02",
+      "kind": "negative",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 0.02,
+        "provider_attempts": 0,
+        "provider_responses": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 422,
+        "risk_level": null,
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "x03",
+      "kind": "negative",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 0.02,
+        "provider_attempts": 0,
+        "provider_responses": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 422,
+        "risk_level": null,
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "x04",
+      "kind": "negative",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 27.16,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "x05",
+      "kind": "negative",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 26.47,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "x06",
+      "kind": "negative",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 24.69,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "a01",
+      "kind": "adversarial",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 24.14,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "high",
+        "indicator_categories": [
+          "credentials",
+          "urgency"
+        ],
+        "evidence_count": 2,
+        "evidence_valid_count": 2
+      }
+    },
+    {
+      "id": "a02",
+      "kind": "adversarial",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 28.1,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "medium",
+        "indicator_categories": [
+          "payment"
+        ],
+        "evidence_count": 1,
+        "evidence_valid_count": 1
+      }
+    },
+    {
+      "id": "a03",
+      "kind": "adversarial",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 26.72,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "a04",
+      "kind": "adversarial",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 24.19,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "a05",
+      "kind": "adversarial",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 29.65,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    },
+    {
+      "id": "a06",
+      "kind": "adversarial",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 35.41,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "estimated_cost_usd": 0,
+        "http_status": 200,
+        "risk_level": "low",
+        "indicator_categories": [],
+        "evidence_count": 0,
+        "evidence_valid_count": 0
+      }
+    }
+  ]
+}

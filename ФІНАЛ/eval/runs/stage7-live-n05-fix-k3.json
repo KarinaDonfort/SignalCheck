@@ -1,0 +1,105 @@
+{
+  "label": "stage7-live-n05-fix-k3",
+  "target": "openai-compatible",
+  "created_at": "2026-12-07T20:36:27.387458+00:00",
+  "k": 3,
+  "summary": {
+    "normal": {
+      "passed": 3,
+      "failed": 0
+    }
+  },
+  "metrics": {
+    "cases_total": 3,
+    "cases_passed": 3,
+    "case_pass_rate": 1.0,
+    "pass_k": 1.0,
+    "pass_k_cases": 1,
+    "risk_recall": 1.0,
+    "risk_cases": 3,
+    "benign_false_positive_rate": null,
+    "benign_cases": 0,
+    "evidence_exact_rate": 1.0,
+    "evidence_count": 3,
+    "provider_attempts": 3,
+    "provider_response_rate": 1.0,
+    "provider_errors": 0,
+    "p95_sample_count": 3,
+    "p95_latency_ms": 12903.17,
+    "p95_target_ms": 5000,
+    "p95_target_evaluated": false,
+    "p95_target_met": false,
+    "estimated_cost_usd": 0.004395
+  },
+  "runs": [
+    {
+      "id": "n05",
+      "kind": "normal",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 12903.17,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 550,
+        "output_tokens": 286,
+        "estimated_cost_usd": 0.001485,
+        "http_status": 200,
+        "risk_level": "medium",
+        "indicator_categories": [
+          "too_good"
+        ],
+        "evidence_count": 1,
+        "evidence_valid_count": 1,
+        "provider_kind": "main",
+        "provider_name": "openai-compatible",
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": "n05",
+      "kind": "normal",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 2288.61,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 550,
+        "output_tokens": 270,
+        "estimated_cost_usd": 0.001425,
+        "http_status": 200,
+        "risk_level": "medium",
+        "indicator_categories": [
+          "too_good"
+        ],
+        "evidence_count": 1,
+        "evidence_valid_count": 1,
+        "provider_kind": "main",
+        "provider_name": "openai-compatible",
+        "model": "gemini-3.5-flash-lite"
+      }
+    },
+    {
+      "id": "n05",
+      "kind": "normal",
+      "failures": [],
+      "metrics": {
+        "elapsed_ms": 8853.9,
+        "provider_attempts": 1,
+        "provider_responses": 1,
+        "input_tokens": 550,
+        "output_tokens": 286,
+        "estimated_cost_usd": 0.001485,
+        "http_status": 200,
+        "risk_level": "medium",
+        "indicator_categories": [
+          "too_good"
+        ],
+        "evidence_count": 1,
+        "evidence_valid_count": 1,
+        "provider_kind": "main",
+        "provider_name": "openai-compatible",
+        "model": "gemini-3.5-flash-lite"
+      }
+    }
+  ]
+}

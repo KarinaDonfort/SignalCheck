@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: signalcheck
+    runtime: python
+    buildCommand: pip install -r requirements.txt && python -m app.init_data
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --no-access-log
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: LLM_MODEL
+        value: gemini-3.8-flash
+      - key: LLM_API_KEY
+        sync: false
+      - key: DEMO_TOKEN
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
+      - key: DATA_DIR
+        value: /tmp
+      - key: DB_PATH
+        value: /tmp/signalcheck.sqlite3
+      - key: LOG_FILE
+        value: ""
+      - key: AI_ENABLED
+        value: "1"
